@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Suraksha Kavach</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0a24"><link rel="apple-touch-icon" href="logo1.jpeg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--pri:#7c5cff;--blue:#3b82f6;--tx:#eef0ff;--mu:#a5a8d6;--gl:rgba(255,255,255,.07);--bd:rgba(255,255,255,.15)}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(110% 80% at 5% 0,#43229e,transparent 55%),radial-gradient(90% 70% at 100% 100%,#1d4ed8,transparent 55%),#0b0a24;background-attachment:fixed}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{width:100%;padding:12px 14px;margin-top:6px;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.08);color:var(--tx);font:inherit}
+select option{color:#111}::placeholder{color:#8588b8}
+.lg{width:auto;margin:0;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:700}
+label{display:block;margin-top:12px;font-size:13px;color:var(--mu)}
+label.k{display:flex;gap:8px;align-items:center}label.k input{width:auto;margin:0}
+.g{background:var(--gl);border:1px solid var(--bd);border-radius:22px;padding:20px;margin-top:16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px #0006,inset 0 1px 0 #ffffff26}
+.g h3{margin-bottom:4px}.g p,.mu{color:var(--mu);font-size:14px}
+.b{border:0;border-radius:12px;padding:12px 18px;font-weight:700;margin:12px 8px 0 0;color:#fff;background:linear-gradient(135deg,var(--pri),var(--blue));box-shadow:0 8px 20px #5046e666}
+.b.a{background:var(--gl);border:1px solid var(--bd);box-shadow:none}.b.r{background:linear-gradient(135deg,#ff4d6d,#d9283f)}.b.n{background:linear-gradient(135deg,#22c997,#119e6c)}
+.b.w{width:100%;margin-right:0;display:block;text-align:center;text-decoration:none}
+.err{color:#ff8a9b;font-size:13px;min-height:18px;margin-top:8px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+a.l{color:#b9a8ff}
+.logo{display:block;object-fit:contain}
+#auth{max-width:960px;margin:auto;min-height:100vh;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.ah{min-height:440px;border-radius:26px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;border:1px solid var(--bd);perspective:700px;background:radial-gradient(circle at 30% 20%,#9a7bff99,transparent 55%),linear-gradient(160deg,#5b21b6,#1e1b6b 60%,#0b0a24)}
+.ah .logo{width:min(100%,300px);border-radius:22px;box-shadow:0 20px 50px #0009;margin-bottom:10px}
+.sh{font-size:90px;text-align:center;margin:auto;animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 20px 20px #0008)}
+@keyframes fl{50%{transform:rotateY(35deg) translateY(-8px)}}
+#app{max-width:1000px;margin:auto;padding:0 18px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20;margin:0 -18px;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;background:#0b0a24b8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.pill{border:1px solid var(--bd);background:var(--gl);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700}
+.v,.tp{display:none}.v.on,.tp.on{display:block}
+.t{font-size:24px;margin:22px 0 4px;background:linear-gradient(90deg,#fff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;background:linear-gradient(135deg,#7c5cff38,#3b82f622 55%,#ff4d6d26)}.hero h2{font-size:26px;line-height:1.2;margin:2px 0 6px}
+.sosw{perspective:600px}
+.sos{border:0;color:#fff;font:800 20px system-ui;padding:20px 36px;border-radius:20px;background:#ff4d6d;box-shadow:0 8px 0 #b81f3a,0 20px 30px #0008;transform:rotateX(14deg);transition:.12s;margin-top:14px}
+@keyframes sp{0%{box-shadow:0 8px 0 #b81f3a,0 20px 30px #0008,0 0 0 0 #ff4d6dcc}70%{box-shadow:0 8px 0 #b81f3a,0 20px 30px #0008,0 0 0 24px #ff4d6d00}100%{box-shadow:0 8px 0 #b81f3a,0 20px 30px #0008,0 0 0 0 #ff4d6d00}}.sos{animation:sp 2s infinite}.sos:active{animation:none;transform:rotateX(14deg) translateY(8px);box-shadow:0 0 0 #b81f3a,0 6px 12px #0008}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1000px;margin-top:14px}
+.cd{padding:18px;text-align:left;transition:transform .15s;transform-style:preserve-3d;margin:0}
+.cd i{font-style:normal;font-size:26px;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#7c5cff66,#3b82f644);transform:translateZ(30px)}.cd:nth-child(1) i{background:linear-gradient(135deg,#ff4d6d77,#d9283f44)}.cd:nth-child(2) i{background:linear-gradient(135deg,#22c99777,#119e6c44)}.cd:nth-child(5) i{background:linear-gradient(135deg,#ffb54777,#ff7a1844)}.cd:hover{border-color:#ffffff44}.cd b{display:block;margin-top:6px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.st b{font-size:28px;display:block}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin-top:10px;border-radius:14px;background:#ffffff0f;border:1px solid var(--bd)}
+.it small{display:block;color:var(--mu)}.it button,.it a{border:0;border-radius:10px;padding:7px 12px;background:#ffffff1f;color:var(--tx);font-weight:700;text-decoration:none;font-size:13px}
+.av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:800 34px system-ui;background:linear-gradient(135deg,var(--pri),var(--blue));box-shadow:0 10px 24px #5046e688}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:16px}.tabs button{border:1px solid var(--bd);background:var(--gl);border-radius:99px;padding:8px 16px;white-space:nowrap}.tabs .on{background:linear-gradient(135deg,var(--pri),var(--blue));border-color:transparent}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.hl a{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:#ffffff0f;border:1px solid var(--bd);color:inherit;text-decoration:none}.hl b{font-size:22px;color:#ff8a9b;min-width:56px}
+.tip{padding:12px 14px;margin-top:8px;border-left:4px solid #22c997;border-radius:10px;background:#ffffff0f;font-size:14px}
+.big{font:800 40px system-ui;margin:8px 0}
+#pMap{position:relative;z-index:0;isolation:isolate;height:340px;margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--bd)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;overflow-x:auto;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));background:#0f0c30dd;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd);z-index:10}
+nav button{border:0;background:none;font-size:11px;color:var(--mu);padding:4px 5px;flex:1;min-width:44px}nav span{display:block;font-size:21px}nav em{display:block;font-style:normal}nav .on{color:#fff;font-weight:700}
+.ov{display:none;position:fixed;inset:0;z-index:30;background:#070620f2;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto}.ov.on{display:flex}.ov>div{width:100%;max-width:420px}.ov .b{width:100%;margin:8px 0 0}
+.cnt{font:800 110px/1 system-ui;color:#ff4d6d;animation:pu 1s infinite}@keyframes pu{50%{transform:scale(1.08)}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1b1340;border:1px solid var(--bd);padding:12px 18px;border-radius:12px;z-index:40;display:none;font-size:14px}
+.st b{background:linear-gradient(135deg,#fff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{flex:none;border:1px solid var(--bd);background:var(--gl);border-radius:12px;width:42px;height:42px;font-size:20px;line-height:1}
+#sb{position:fixed;top:0;left:0;bottom:0;width:min(86vw,320px);z-index:50;transform:translateX(-105%);transition:transform .28s ease;background:linear-gradient(180deg,#1d1558f5,#0d0a2ef5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--bd);padding:calc(16px + env(safe-area-inset-top,0px)) 14px 24px;overflow-y:auto;box-shadow:20px 0 60px #000a}
+#sb.on{transform:none}
+#scrim{position:fixed;inset:0;background:#000a;z-index:45;opacity:0;pointer-events:none;transition:opacity .25s}#scrim.on{opacity:1;pointer-events:auto}
+.sbh{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--bd)}.sbh .av{width:52px;height:52px;font-size:22px;flex:none}.sbh b{display:block}.sbh small{display:block;color:var(--mu);word-break:break-all;font-size:12px}.sbh .x{margin-left:auto;flex:none;border:0;background:var(--gl);border-radius:50%;width:34px;height:34px}
+.sbs{padding:12px 0 6px}.lgw{width:100%;border-radius:12px;font-size:15px;margin-top:6px}
+.sbn button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px;border-radius:12px;font-size:15px;color:var(--tx)}.sbn button:hover{background:var(--gl)}.sbn button.on{background:linear-gradient(135deg,#7c5cff66,#3b82f655);font-weight:700}
+.sbn span{font-size:20px;width:26px;text-align:center}.sbn em{font-style:normal}.sbn hr{border:0;border-top:1px solid var(--bd);margin:10px 0}
+.sbf{margin-top:14px;text-align:center;font-size:12px;color:var(--mu)}
+[data-theme=light]{--tx:#1b1740;--mu:#5b5e8a;--gl:rgba(255,255,255,.78);--bd:rgba(60,50,140,.2)}
+[data-theme=light] body{background:radial-gradient(110% 80% at 5% 0,#d9ccff,transparent 55%),radial-gradient(90% 70% at 100% 100%,#bcd4ff,transparent 55%),#f4f3ff;background-attachment:fixed}
+[data-theme=light] input,[data-theme=light] select,[data-theme=light] textarea{background:#fff}
+[data-theme=light] .top{background:#f4f3ffd0}
+[data-theme=light] nav{background:#ffffffee}[data-theme=light] nav .on{color:#5b3df5}
+[data-theme=light] #sb{background:linear-gradient(180deg,#fffffff7,#ece9fff7)}
+[data-theme=light] .g{box-shadow:0 10px 30px #4a3fa022,inset 0 1px 0 #fff}
+[data-theme=light] .it,[data-theme=light] .tip,[data-theme=light] .hl a{background:#ffffffb0}
+[data-theme=light] .it button,[data-theme=light] .it a{background:#5b3df522}
+[data-theme=light] #toast{background:#fff;color:#1b1740}
+[data-theme=light] .t,[data-theme=light] .st b{background:linear-gradient(90deg,#3b2aa8,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=light] .b.a{color:#1b1740}
+[data-theme=light] a.l{color:#5b3df5}
+[data-theme=light] .sbn button.on{background:linear-gradient(135deg,#7c5cff33,#3b82f633)}
+.ov{color:#eef0ff;--tx:#eef0ff;--mu:#a5a8d6;--gl:rgba(255,255,255,.07);--bd:rgba(255,255,255,.15)}
+[data-theme=light] .ov .b.a{color:#eef0ff}
+.ah{color:#eef0ff;--mu:#c9c3ff}
+@media(min-width:700px) and (max-width:999px){#app{max-width:none}}
+@media(min-width:1000px){
+#app{max-width:none;margin:0;padding:0 28px 100px}
+.top{margin:0 -28px;padding-left:28px;padding-right:28px}
+.cards{grid-template-columns:repeat(4,1fr)}
+#v-home.on{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+#v-home>.hero,#v-home>.cards{grid-column:1/-1}
+.v:not(#v-home){max-width:980px}
+}
+@media(max-width:700px){#auth{grid-template-columns:1fr}.ah{min-height:170px}.ah .logo{width:min(70%,220px)}.sh{font-size:56px}.hero{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.hl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="auth" hidden>
+<div class="ah"><img class="logo" src="logo1.jpeg" alt="Suraksha Kavach logo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'sh',textContent:'🛡️'}))"><h1>Suraksha Kavach</h1><p class="mu">Stay safe, stay protected.<br>Help is one press away.</p></div>
+<div class="g" style="margin:0">
+<div style="text-align:right"><select class="lg" aria-label="Language" onchange="setLang(this.value)"></select></div>
+<div id="fIn"><h2 data-i="wb">Welcome Back</h2><p class="mu">Enter your email and password to access your account.</p>
+<label>Email</label><input id="lE" type="email" placeholder="you@example.com" autocomplete="username">
+<label>Password</label><input id="lP" class="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="event.key==='Enter'&&logIn()">
+<div class="row"><label class="k"><input type="checkbox" id="lK" checked> Remember me</label><label style="text-align:right"><a class="l" href="#" onclick="authMode('fg');return false">Forgot Password?</a></label></div>
+<label class="k"><input type="checkbox" onchange="showPw(this)"> Show password</label>
+<div class="err" id="lErr"></div><button class="b w" onclick="logIn()" data-i="login">Login</button>
+<p class="mu" style="text-align:center;margin-top:14px">Don't have an account? <a class="l" href="#" onclick="authMode('up');return false">Register now</a></p></div>
+
+<div id="fUp" hidden><h2 data-i="signup">Sign Up</h2><p class="mu">Create your account to stay protected.</p>
+<label>Full Name</label><input id="sN" autocomplete="name">
+<label>Email Address</label><input id="sE" type="email" autocomplete="email">
+<label>Mobile Number</label><input id="sM" type="tel" inputmode="numeric">
+<label>Password</label><input id="sA" class="pw" type="password" autocomplete="new-password">
+<label>Confirm Password</label><input id="sB" class="pw" type="password" autocomplete="new-password">
+<label class="k"><input type="checkbox" onchange="showPw(this)"> Show password</label>
+<div class="err" id="sErr"></div><button class="b w" onclick="signUp()" data-i="create">Create Account</button>
+<p class="mu" style="text-align:center;margin-top:14px">Already have an account? <a class="l" href="#" onclick="authMode('in');return false">Log In</a></p></div>
+
+<div id="fFg" hidden><h2>Forgot Password</h2><p class="mu">Enter your email and the mobile number you signed up with.</p>
+<label>Email</label><input id="fE" type="email">
+<label>Registered mobile number</label><input id="fM" type="tel" inputmode="numeric">
+<label>New password</label><input id="fP" class="pw" type="password" autocomplete="new-password">
+<div class="err" id="fErr"></div><button class="b w" onclick="reset()">Reset Password</button>
+<p class="mu" style="text-align:center;margin-top:14px"><a class="l" href="#" onclick="authMode('in');return false">Back to login</a></p></div>
+</div></div>
+
+<div id="app" hidden>
+<div id="scrim" onclick="sb(0)"></div>
+<aside id="sb" aria-label="Menu">
+<div class="sbh"><div class="av" id="sav"></div><div><b id="snm"></b><small id="sem"></small></div><button class="x" onclick="sb(0)" aria-label="Close">✕</button></div>
+<div class="sbs"><label data-i="sbLang">Language</label><select class="lg lgw" aria-label="Language" onchange="setLang(this.value)"></select></div>
+<div class="sbn">
+<button data-v="home" onclick="sbGo('home')"><span>🏠</span><em data-i="nHome">Home</em></button>
+<button data-v="contacts" onclick="sbGo('contacts')"><span>📒</span><em data-i="ctH">Trusted contacts</em></button>
+<button data-v="walk" onclick="sbGo('walk')"><span>🚶‍♀️</span><em data-i="walkH">Safe walk timer</em></button>
+<button data-v="places" onclick="sbGo('places')"><span>🗺️</span><em data-i="plH">Safe places</em></button>
+<button data-v="help" onclick="sbGo('help')"><span>🛡️</span><em data-i="safeH">Safety Center</em></button>
+<button data-v="report" onclick="sbGo('report')"><span>⚠️</span><em data-i="repH">Report an incident</em></button>
+<button data-v="record" onclick="sbGo('record')"><span>🎙️</span><em data-i="recH">Record audio or video</em></button>
+<hr>
+<button data-v="me" onclick="sbGo('me','pd')"><span>👤</span><em data-i="nProfile">Profile</em></button>
+<button onclick="sbGo('me','nt')"><span>🔔</span><em data-i="sbNotif">Notifications</em></button>
+<button onclick="sbGo('me','hs')"><span>🕘</span><em data-i="sbAct">Activity history</em></button>
+<button data-v="feedback" onclick="sbGo('feedback')"><span>💬</span><em data-i="sbFb">Feedback</em></button>
+<button onclick="toggleTheme()"><span id="sbTI">🌙</span><em data-i="sbTheme">Dark / Light</em></button>
+<button id="sbInst" hidden onclick="installApp()"><span>📲</span><em data-i="sbInst">Install app</em></button>
+<button onclick="sb(0);expData()"><span>💾</span><em data-i="sbBk">Export backup</em></button>
+<hr>
+<button onclick="logout()"><span>🚪</span><em data-i="lo">Logout</em></button>
+</div>
+<div class="sbf">Suraksha Kavach · Stay safe, stay protected.</div>
+</aside>
+<div class="top"><div style="display:flex;align-items:center;gap:10px;min-width:0"><button class="menu" onclick="sb(1)" aria-label="Menu">☰</button><img class="logo" src="logo1.jpeg" alt="Suraksha Kavach logo" style="height:40px;width:auto;border-radius:10px" onerror="this.replaceWith('🛡️')"><b style="font-size:18px">Suraksha Kavach</b></div>
+<button class="pill" onclick="go('me');tab('nt')">🔔 <span id="nc">0</span></button></div>
+
+<section class="v on" id="v-home">
+<div class="g hero"><div><small class="mu" id="greet"></small><h2 data-i="hH">Help is one press away.</h2><p data-i="hP">Press SOS to get help fast. You confirm first, and nothing is sent until you tap a send button.</p><div class="sosw"><button class="sos" onclick="startSOS()" data-i="sos">🚨 SOS Emergency</button></div></div><div class="st" id="st"></div></div>
+<div class="cards">
+<button class="g cd" onclick="quick('hospital')"><i>🏥</i><b data-i="cHos">Nearest hospital</b><span class="mu" data-i="cHosS">Find hospitals near you</span></button>
+<button class="g cd" onclick="go('places')"><i>🗺️</i><b data-i="cPl">Safe places</b><span class="mu" data-i="cPlS">Hospital, police, railway, petrol pump</span></button>
+<button class="g cd" onclick="shareMyLoc()"><i>📍</i><b data-i="cShare">Share location</b><span class="mu" data-i="cShareS">Share my location</span></button>
+<button class="g cd" onclick="openFake()"><i>📞</i><b data-i="cFake">Fake call</b><span class="mu" data-i="cFakeS">Leave a bad situation</span></button>
+<button class="g cd" onclick="sir?sirenOff():sirenOn()"><i>🔊</i><b data-i="cSir">Loud siren</b><span class="mu" id="sirL" data-i="cSirS">Tap to start the alarm</span></button>
+<button class="g cd" onclick="go('record');setKind('audio')"><i>🎙️</i><b data-i="cAud">Record audio</b><span class="mu" data-i="cAudS">Save a voice note</span></button>
+<button class="g cd" onclick="go('record');setKind('video')"><i>🎥</i><b data-i="cVid">Record video</b><span class="mu" data-i="cVidS">Save evidence</span></button>
+<button class="g cd" onclick="go('help')"><i>🛡️</i><b data-i="cSf">Safety Center</b><span class="mu" data-i="cSfS">Helplines, tips, resources</span></button>
+</div>
+<div class="g"><h3 data-i="tc">👥 Trusted contacts</h3><div id="hc"></div><button class="b a" onclick="go('contacts')" data-i="mng">Add or manage contacts</button></div>
+<div class="g"><h3 data-i="vh">🎙️ Voice SOS code</h3>
+<p>Set a secret word or phrase. While listening is on, saying it starts an SOS countdown that you can cancel. Pick something you will not say by accident, for example "blue umbrella now".</p>
+<label>Language you will speak in</label><select id="vL"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="mr-IN">Marathi</option><option value="gu-IN">Gujarati</option></select>
+<label>Your secret code</label><input id="vC" placeholder="Secret word or phrase" autocomplete="off">
+<button class="b a" id="vM" onclick="vSpeak()">🎤 Speak SOS Code</button>
+<p id="vH" style="margin-top:8px">Type your code, or tap the mic button and say it. It will be filled in above. Then tap Save code.</p>
+<button class="b" onclick="vSave()">Save code</button><button class="b n" id="vB" onclick="vToggle()">Start listening</button>
+<p id="vS" style="margin-top:10px">Listening is off. It only starts when you tap the button, and stops when you tap again or close this page.</p></div>
+<div class="g"><h3 data-i="ml">📍 My location</h3>
+<p id="locT">Tap "Detect my location". Your browser will ask for permission first. Your location is never tracked in the background.</p>
+<button class="b" onclick="detectLoc()" data-i="det">Detect my location</button><button class="b a" onclick="shareMyLoc()" data-i="shr">Share my location</button>
+<div id="mapBox" hidden style="margin-top:14px"><iframe id="gm" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:320px;border:0;border-radius:16px"></iframe>
+<div class="row"><button class="b a" onclick="zoomMap(1)">＋ Zoom in</button><button class="b a" onclick="zoomMap(-1)">－ Zoom out</button><button class="b a" onclick="copyLoc()">Copy link</button></div></div>
+<div id="nbBox" hidden style="margin-top:18px"><h3 data-i="pl1">Nearby help</h3><div class="tabs" id="nbTabs"><button data-c="hospital" class="on" onclick="nbShow('hospital')" data-i="kH">🏥 Hospital</button><button data-c="pharmacy" onclick="nbShow('pharmacy')" data-i="kM">💊 Pharmacy</button><button data-c="police" onclick="nbShow('police')" data-i="kPo">🚓 Police station</button><button data-c="railway" onclick="nbShow('railway')" data-i="kR">🚆 Railway station</button><button data-c="petrol" onclick="nbShow('petrol')" data-i="kPe">⛽ Petrol pump</button></div>
+<iframe id="nbGm" title="Nearby hospitals and pharmacies" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:340px;border:0;border-radius:16px;margin-top:10px"></iframe>
+<button class="b a w" onclick="go('places')" data-i="cPl">Safe places</button></div>
+<h3 style="margin-top:22px">Share a place manually</h3><p>Type an address, a landmark or coordinates (for example 26.9124,75.7873).</p>
+<input id="mlQ" placeholder="Address, landmark or latitude,longitude">
+<button class="b" onclick="showManual()">Show on map</button><button class="b a" onclick="shareManual()">Share this place</button></div>
+<div class="g"><h3 data-i="jh">🚕 Journey details</h3><p>Fill before you travel. It goes into your SOS and share messages.</p>
+<input id="jD" placeholder="Destination">
+<select id="jV"><option>Cab</option><option>Auto</option><option>Bus</option><option>Metro / Train</option><option>Other</option></select>
+<input id="jN" placeholder="Vehicle number (e.g. RJ14 TA 1234)">
+<input id="jR" placeholder="Driver name"><input id="jP" type="tel" placeholder="Driver phone">
+<button class="b" onclick="saveJ()">Save</button><button class="b a" onclick="shareJ()">Share with contacts</button><button class="b r" onclick="clearJ()">Clear</button></div>
+</section>
+
+<section class="v" id="v-contacts"><h2 class="t" data-i="ctH">Trusted contacts</h2><div class="g"><h3 id="cH">Add a trusted contact</h3><p>Saved contacts appear on your dashboard and receive your messages when you send them.</p>
+<input id="cN" placeholder="Name"><input id="cR" placeholder="Relation (Mother, Friend…)"><input id="cP" type="tel" placeholder="Mobile number (10 digits)">
+<button class="b" id="cB" onclick="addContact()">Save contact</button><button class="b a" id="cX" onclick="cancelEdit()" hidden>Cancel edit</button><div id="cl"></div></div></section>
+
+<section class="v" id="v-walk"><h2 class="t" data-i="walkH">Safe walk timer</h2><div class="g"><h3>Set a check-in time</h3><p>If you do not tap "I am safe" in time, an alert with your location is prepared for your contacts. Your location is followed only while this timer is on.</p>
+<p id="wWho" style="margin-top:8px;color:var(--tx)"></p>
+<select id="wM"><option value="1">1 minute (test)</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select>
+<div class="big" id="wC">--:--</div><p id="wS"></p>
+<label class="k"><input type="checkbox" id="wN"> Message my contacts when I start</label>
+<button class="b" onclick="startWalk()" data-i="start">Start timer</button><button class="b n" onclick="stopWalk(1)" data-i="imSafe">I am safe</button><button class="b r" onclick="unsafe()" data-i="unsafe">🚨 I feel unsafe</button></div></section>
+
+<section class="v" id="v-places"><h2 class="t" data-i="plH">Safe places</h2>
+<div class="g"><h3 data-i="pl1">Nearby help</h3><p>Pick a category: hospital, pharmacy, police station, railway station or petrol pump. The map shows places around your current location, like Google Maps. Your browser will ask for location permission first.</p>
+<div class="tabs" id="pcat"><button data-c="hospital" class="on" onclick="pTab('hospital');findPlaces()" data-i="kH">🏥 Hospital</button><button data-c="pharmacy" onclick="pTab('pharmacy');findPlaces()" data-i="kM">💊 Pharmacy</button><button data-c="police" onclick="pTab('police');findPlaces()" data-i="kPo">🚓 Police station</button><button data-c="railway" onclick="pTab('railway');findPlaces()" data-i="kR">🚆 Railway station</button><button data-c="petrol" onclick="pTab('petrol');findPlaces()" data-i="kPe">⛽ Petrol pump</button></div>
+<div class="err" id="pE"></div>
+<input id="pA" placeholder="Or type your area / city (e.g. Malviya Nagar, Jaipur)"><button class="b a" onclick="searchArea()">Search this area</button>
+<div id="pBox" hidden style="margin-top:6px"><iframe id="pGm" title="Google Map nearby" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:380px;border:0;border-radius:16px"></iframe>
+<div class="row"><button class="b a" onclick="pZoom(1)">＋ Zoom in</button><button class="b a" onclick="pZoom(-1)">－ Zoom out</button><button class="b a" onclick="pOpen()">Open in Google Maps</button></div></div>
+<button class="b" onclick="findPlaces()" data-i="find">Find</button>
+<p class="mu" style="margin-top:12px">In an emergency call 108 (ambulance) or 112.</p></div>
+<div class="g"><h3 data-i="pl2">My safe places</h3><p>Save places you trust, like home, a friend's house, college or office, so you can navigate or share them fast. Tap Route to see the road distance and time from your current location, like Google Maps.</p>
+<input id="mPn" placeholder="Name (Home, Friend's house…)"><input id="mPq" placeholder="Address or latitude,longitude">
+<button class="b" onclick="addMy()">Save place</button><button class="b a" onclick="myHere()">Use my current location</button><div id="myl"></div></div></section>
+
+<section class="v" id="v-help"><h2 class="t" data-i="safeH">Safety Center</h2>
+<div class="g"><h3 data-i="hl">☎️ Emergency helplines (India)</h3><div class="hl"><a href="tel:112"><b>112</b><span>All-in-one emergency</span></a><a href="tel:1091"><b>1091</b><span>Women helpline</span></a><a href="tel:181"><b>181</b><span>Women helpline (domestic abuse)</span></a><a href="tel:1930"><b>1930</b><span>Cyber crime helpline</span></a><a href="tel:100"><b>100</b><span>Police</span></a><a href="tel:108"><b>108</b><span>Ambulance</span></a></div>
+<button class="b" onclick="quick('hospital')" data-i="hosBtn">🏥 Nearest hospital</button><button class="b a" onclick="quick('pharmacy')" data-i="pharBtn">💊 Nearest pharmacy</button></div>
+<div class="g"><h3>📍 Location sharing</h3><p>Your location is shared only after you confirm, and only with the app or contacts you choose.</p>
+<button class="b" onclick="shareMyLoc()">Share via any app</button><button class="b a" onclick="shareContacts()">Share with trusted contacts</button><button class="b a" onclick="go('home')">Show on map</button></div>
+<div class="g"><h3 data-i="tc">👥 Trusted contacts</h3><div id="hc2"></div><button class="b a" onclick="go('contacts')" data-i="mng">Add or manage contacts</button></div>
+<div class="g"><h3>🛡️ Personal safety tips</h3>
+<h3 style="margin-top:10px">🚕 Cab / auto</h3><div class="tip">Send the number plate and driver name to family before you sit.</div><div class="tip">Match the OTP and car number. Sit behind the driver and follow the route on your phone.</div>
+<h3 style="margin-top:16px">🚌 Public transport</h3><div class="tip">Avoid empty coaches. Sit near the conductor or in a crowded, lit place.</div><div class="tip">Keep your bag in front and your phone charged.</div>
+<h3 style="margin-top:16px">🌙 Night travel</h3><div class="tip">Start the Safe Walk timer and stay on main, well-lit roads.</div><div class="tip">Avoid isolated shortcuts. If a place feels wrong, move to a crowded area.</div></div>
+<div class="g"><h3>📚 Safety awareness resources</h3>
+<div class="tip">Emergency Response Support System (112): <a class="l" href="https://112.gov.in" target="_blank" rel="noopener">112.gov.in</a></div>
+<div class="tip">Report cyber crime online: <a class="l" href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div>
+<div class="tip">National Commission for Women: <a class="l" href="https://ncw.nic.in" target="_blank" rel="noopener">ncw.nic.in</a></div>
+<div class="tip">Save 112, 1091 and 181 on speed dial, and tell your trusted contacts how to reach you.</div></div></section>
+
+<section class="v" id="v-report"><h2 class="t" data-i="repH">Report an incident</h2><div class="g">
+<select id="rY"><option>Harassment</option><option>Stalking</option><option>Eve-teasing</option><option>Cyberstalking</option><option>Unsafe place</option><option>Other</option></select>
+<p style="margin-top:8px">Cyberstalking? Call 1930 or report at cybercrime.gov.in.</p>
+<textarea id="rT" rows="4" placeholder="Describe the incident"></textarea><button class="b" onclick="addReport()">Submit report</button><div id="rl"></div></div></section>
+
+<section class="v" id="v-record"><h2 class="t" data-i="recH">Record audio or video</h2><div class="g"><p>Recordings are saved on this device only.</p>
+<div class="row"><button class="b" id="kA" onclick="setKind('audio')">🎙️ Audio</button><button class="b a" id="kV" onclick="setKind('video')">🎥 Video</button></div>
+<select id="cam" hidden><option value="user">Front camera</option><option value="environment">Back camera</option></select>
+<video id="pv" playsinline muted hidden style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video>
+<div class="big" id="rc">00:00</div><button class="b r" id="rb" onclick="rec?stopRec():startRec(recK)">● Start recording</button></div>
+<h2 class="t">Saved recordings</h2><div id="rl2"></div></section>
+
+<section class="v" id="v-me"><div class="g" style="display:flex;gap:16px;align-items:center"><div class="av" id="av"></div><div><h2 id="pn"></h2><p class="mu" id="pe"></p></div></div>
+<div class="tabs" id="tabs"><button data-t="pd" class="on" onclick="tab('pd')">Personal</button><button data-t="ac" onclick="tab('ac')">Account</button><button data-t="nt" onclick="tab('nt')">Notifications</button><button data-t="hs" onclick="tab('hs')">Activity</button></div>
+<div class="tp g on" id="t-pd"><h3>Personal details</h3><label>Full name</label><input id="pName"><label>Mobile number</label><input id="pPhone" type="tel"><label>City</label><input id="pCity"><label>Medical or other important info</label><textarea id="pInfo" rows="3" placeholder="Blood group, allergies, anything helpers should know"></textarea><button class="b" onclick="savePD()">Save details</button></div>
+<div class="tp g" id="t-ac"><h3>Change password</h3><label>Current password</label><input id="cpO" type="password"><label>New password</label><input id="cpN" type="password"><label>Confirm new password</label><input id="cpC" type="password"><div class="err" id="cpE"></div><button class="b" onclick="chPw()">Update password</button>
+<h3 style="margin-top:22px">Your data</h3><p>The backup holds contacts, reports, SOS history, safe places and settings. Download recordings one by one from the Record tab.</p>
+<button class="b" onclick="expData()">Export backup</button><button class="b a" onclick="$('#imp').click()">Import backup</button><input type="file" id="imp" accept="application/json" hidden onchange="impData(this.files[0]);this.value=''">
+<button class="b r" onclick="delData()">Delete my data</button><button class="b a" onclick="delAcc()">Delete account</button><button class="b a" onclick="logout()" data-i="lo">Logout</button></div>
+<div class="tp g" id="t-nt"><h3>Notification settings</h3><label class="k"><input type="checkbox" id="s_siren" onchange="setS('siren',this.checked)"> Play siren when SOS starts</label><label class="k"><input type="checkbox" id="s_autoRec" onchange="setS('autoRec',this.checked)"> Record audio automatically when SOS starts</label><label class="k"><input type="checkbox" id="s_shake" onchange="setShake(this.checked)"> Shake the phone hard 3 times to start SOS (you get a 5 second cancel countdown; the page must stay open)</label>
+<h3 style="margin-top:22px">📞 Fake call settings</h3>
+<label>Caller name</label><input id="fcName" placeholder="Mummy">
+<label>Ringtone</label><select id="fcTone"><option value="classic">Classic</option><option value="soft">Soft</option><option value="fast">Fast</option></select>
+<label>Caller photo</label><input type="file" id="fcPic" accept="image/*" onchange="fcPhoto(this.files[0]);this.value=''">
+<div style="display:flex;gap:12px;align-items:center;margin-top:10px"><div class="av" id="fcPrev" style="width:64px;height:64px;font-size:28px;flex:none">👩</div><button class="b a" style="margin:0" onclick="fcClear()">Remove photo</button></div>
+<button class="b" onclick="fcSave()">Save fake call</button>
+<h3 style="margin-top:22px">Notifications</h3><div id="nl"></div></div>
+<div class="tp g" id="t-hs"><h3>Activity history</h3><div id="al"></div></div></section>
+
+<section class="v" id="v-feedback"><h2 class="t">Feedback</h2><div class="g"><h3>Tell us what you think</h3><p>Your feedback helps make Suraksha Kavach safer and easier to use.</p>
+<label>Your rating</label><div id="stars" style="font-size:34px;letter-spacing:6px;cursor:pointer;user-select:none"></div>
+<label>Type</label><select id="fbT"><option>Suggestion</option><option>Problem or bug</option><option>Compliment</option><option>Other</option></select>
+<label>Your message</label><textarea id="fbM" rows="4" placeholder="Write your feedback here"></textarea>
+<div class="err" id="fbE"></div><button class="b" onclick="sendFb()">Submit feedback</button></div>
+<h2 class="t">Your feedback history</h2><div id="fbl"></div></section>
+
+<div style="text-align:center;padding:18px 0 4px">
+<div onclick="qtTap()" style="display:inline-block;padding:6px 14px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.12);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation">quantech</div>
+<div style="font-size:11px;letter-spacing:.5px;color:rgba(255,255,255,.3);margin-top:2px">Our goal: one app, one press, help on the way</div>
+</div>
+
+<nav>
+<button class="on" data-v="home" onclick="go('home')"><span>🏠</span><em data-i="nHome">Home</em></button><button data-v="contacts" onclick="go('contacts')"><span>📒</span><em data-i="nContacts">Contacts</em></button><button data-v="walk" onclick="go('walk')"><span>🚶‍♀️</span><em data-i="nWalk">Walk</em></button><button data-v="places" onclick="go('places')"><span>🗺️</span><em data-i="nPlaces">Places</em></button><button data-v="help" onclick="go('help')"><span>🛡️</span><em data-i="nSafety">Safety</em></button><button data-v="report" onclick="go('report')"><span>⚠️</span><em data-i="nReport">Report</em></button><button data-v="record" onclick="go('record')"><span>🎙️</span><em data-i="nRecord">Record</em></button><button data-v="me" onclick="go('me')"><span>👤</span><em data-i="nProfile">Profile</em></button>
+</nav></div>
+
+<div class="ov" id="sosOv"><div><h2 id="oT"></h2><div class="cnt" id="oC">112</div><p id="oM"></p><div id="oA"></div><button class="b a" id="oX" onclick="cancelSOS()">Cancel</button></div></div>
+<div class="ov" id="callOv" style="background:#000"><div><p id="fcS"></p><div class="av" id="fcAv" style="margin:20px auto;width:110px;height:110px;font-size:44px">👩</div><h2 id="fcN"></h2><p id="fcT"></p><div id="fcB"><button class="b n" onclick="acceptFake()">Accept</button><button class="b r" onclick="endFake()">Decline</button></div><button class="b r" id="fcE" onclick="endFake()" hidden>End call</button></div></div>
+
+<div id="qtPop" onclick="qtHide()" style="display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:20px;background:rgba(5,3,22,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
+<div id="qtCard" onclick="event.stopPropagation()" style="position:relative;width:100%;max-width:440px;text-align:center;padding:42px 26px 34px;border-radius:34px;border:1.5px solid rgba(214,168,120,.6);font-family:Georgia,'Times New Roman',serif;color:#cbbcff;background:radial-gradient(1.5px 1.5px at 12% 18%,#f5d27a,transparent),radial-gradient(1px 1px at 82% 14%,#fff3c4,transparent),radial-gradient(1.5px 1.5px at 90% 46%,#f5d27a,transparent),radial-gradient(1px 1px at 8% 62%,#fff3c4,transparent),radial-gradient(1.5px 1.5px at 20% 88%,#f5d27a,transparent),radial-gradient(1px 1px at 76% 84%,#fff3c4,transparent),radial-gradient(1px 1px at 52% 6%,#fff3c4,transparent),radial-gradient(120% 90% at 50% 25%,#3a2470,#1c1245 65%,#150d36);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(124,92,255,.35),inset 0 0 60px rgba(0,0,0,.25);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.9,.3,1.2)">
+<div style="font-size:64px;line-height:1;filter:drop-shadow(0 0 14px rgba(255,214,110,.75))">✨</div>
+<div style="font-size:clamp(42px,12vw,60px);font-weight:400;line-height:1.1;margin:14px 0 18px;background:linear-gradient(180deg,#fbe7a1,#d9a441);-webkit-background-clip:text;background-clip:text;color:transparent">Quantech</div>
+<div style="font-size:clamp(17px,4.6vw,22px)">Crafted with care by</div>
+<div style="font-size:clamp(20px,5.6vw,28px);line-height:1.4;margin:10px 0 18px;color:#f3d9a0">Shiksha Meena and Surendra Poonar</div>
+<div style="font-size:clamp(14px,3.8vw,18px);font-style:italic">For everyone, everywhere — safety should never stop.</div>
+<button onclick="qtHide()" style="margin-top:28px;border:0;border-radius:22px;padding:16px 46px;font:800 20px system-ui,sans-serif;color:#1a1330;background:linear-gradient(180deg,#fdeeb0,#e6c468);box-shadow:0 0 30px rgba(250,215,120,.5),0 8px 18px rgba(0,0,0,.4);cursor:pointer">Close</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const el=(t,x,a)=>{const e=document.createElement(t);if(x)e.textContent=x;return Object.assign(e,a||{})};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+let me=null,D=null,lastPos=null;
+const save=()=>LS.set('skd_'+me,D),now=()=>new Date().toLocaleString(),fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const cnt=()=>$('#nc').textContent=D.notes.filter(n=>!n.r).length;
+const act=t=>{D.acts.unshift({t,w:now()});D.acts.length=Math.min(D.acts.length,100);save()};
+const note=t=>{D.notes.unshift({t,w:now(),r:0});D.notes.length=Math.min(D.notes.length,50);save();cnt()};
+const blank=(n,p)=>({prof:{name:n,phone:p,city:'',info:''},contacts:[],reports:[],sos:[],acts:[],notes:[],places:[],fake:{},set:{autoRec:false,siren:true,shake:false},journey:{}});
+const pf=n=>{const d=n.replace(/\D/g,'');return d.length===10?'91'+d:d};
+function lst(b,a,f,e){b.textContent='';if(!a.length)b.append(el('p',e,{className:'mu',style:'margin-top:12px'}));a.forEach((x,i)=>b.append(f(x,i)))}
+function item(t,s,x){const d=el('div','',{className:'it'}),l=el('div');l.append(el('b',t),el('small',s||''));d.append(l);if(x)d.append(x);return d}
+
+/* languages: to add one more, copy a block below and add its name in LN */
+const LN=[['en','English'],['hi','हिन्दी'],['mr','मराठी'],['gu','ગુજરાતી']];
+const L={
+en:{nHome:'Home',nContacts:'Contacts',nWalk:'Walk',nPlaces:'Places',nSafety:'Safety',nReport:'Report',nRecord:'Record',nProfile:'Profile',hello:'Hello',sbLang:'Language',sbNotif:'Notifications',sbAct:'Activity history',sbFb:'Feedback',sbBk:'Export backup',sbTheme:'Dark / Light',sbInst:'Install app',fb:'💬 Feedback',lo:'Logout',hH:'Help is one press away.',hP:'Press SOS to get help fast. You confirm first, and nothing is sent until you tap a send button.',sos:'🚨 SOS Emergency',cShare:'Share location',cShareS:'Share my location',cFake:'Fake call',cFakeS:'Leave a bad situation',cSir:'Loud siren',cSirS:'Tap to start the alarm',cAud:'Record audio',cAudS:'Save a voice note',cVid:'Record video',cVidS:'Save evidence',cHos:'Nearest hospital',cHosS:'Find hospitals near you',cPl:'Safe places',cPlS:'Hospital, police, railway, petrol pump',cSf:'Safety Center',cSfS:'Helplines, tips, resources',tc:'👥 Trusted contacts',mng:'Add or manage contacts',vh:'🎙️ Voice SOS code',ml:'📍 My location',det:'Detect my location',shr:'Share my location',jh:'🚕 Journey details',ctH:'Trusted contacts',walkH:'Safe walk timer',safeH:'Safety Center',repH:'Report an incident',recH:'Record audio or video',hl:'☎️ Emergency helplines (India)',start:'Start timer',imSafe:'I am safe',unsafe:'🚨 I feel unsafe',wb:'Welcome Back',login:'Login',signup:'Sign Up',create:'Create Account',plH:'Safe places',pl1:'Nearby help',pl2:'My safe places',find:'Find',kH:'🏥 Hospital',kM:'💊 Pharmacy',kPo:'🚓 Police station',kR:'🚆 Railway station',kPe:'⛽ Petrol pump',nav:'Navigate',call:'Call',ed:'Edit',del:'Delete',sC:'Contacts',sS:'SOS activations',sR:'Reports',sosAsk:'Activate SOS?',sosYes:'Yes, activate SOS',sosAll:'🚨 Do everything at once',call112:'📞 Call 112 now',shareOnly:'📍 Share my location only',cancel:'Cancel',sosOn:'SOS is active',safeStop:'I am safe, stop SOS',callEm:'📞 Call 112 (Emergency)',hosBtn:'🏥 Nearest hospital',pharBtn:'💊 Nearest pharmacy',pWait:'Getting your location…',pNoLoc:'Location permission was denied or is unavailable. Please allow location and try again.',pNet:'Could not load nearby places. Check your internet, or open Google Maps below.',pGm:'🗺️ Open all in Google Maps',pNone:'Nothing found in this radius. Try a bigger radius.',you:'You'},
+hi:{nHome:'होम',nContacts:'संपर्क',nWalk:'वॉक',nPlaces:'स्थान',nSafety:'सुरक्षा',nReport:'रिपोर्ट',nRecord:'रिकॉर्ड',nProfile:'प्रोफ़ाइल',hello:'नमस्ते',sbLang:'भाषा',sbNotif:'सूचनाएँ',sbAct:'गतिविधि का इतिहास',sbFb:'सुझाव',sbBk:'बैकअप निकालें',sbTheme:'थीम बदलें',sbInst:'ऐप इंस्टॉल करें',fb:'💬 सुझाव',lo:'लॉगआउट',hH:'मदद बस एक प्रेस दूर है।',hP:'जल्दी मदद के लिए SOS दबाएँ। पहले आप पुष्टि करते हैं, और जब तक आप भेजें बटन नहीं दबाते कुछ भी नहीं भेजा जाता।',sos:'🚨 SOS आपातकाल',cShare:'लोकेशन शेयर करें',cShareS:'मेरी लोकेशन भेजें',cFake:'फ़ेक कॉल',cFakeS:'बुरी स्थिति से निकलें',cSir:'तेज़ सायरन',cSirS:'अलार्म शुरू करने के लिए दबाएँ',cAud:'ऑडियो रिकॉर्ड',cAudS:'वॉइस नोट सहेजें',cVid:'वीडियो रिकॉर्ड',cVidS:'सबूत सहेजें',cHos:'नज़दीकी अस्पताल',cHosS:'अपने पास के अस्पताल खोजें',cPl:'सुरक्षित स्थान',cPlS:'अस्पताल, पुलिस, रेलवे, पेट्रोल पंप',cSf:'सेफ़्टी सेंटर',cSfS:'हेल्पलाइन, सुझाव, संसाधन',tc:'👥 भरोसेमंद संपर्क',mng:'संपर्क जोड़ें या प्रबंधित करें',vh:'🎙️ वॉइस SOS कोड',ml:'📍 मेरी लोकेशन',det:'मेरी लोकेशन पता करें',shr:'मेरी लोकेशन शेयर करें',jh:'🚕 यात्रा की जानकारी',ctH:'भरोसेमंद संपर्क',walkH:'सेफ़ वॉक टाइमर',safeH:'सेफ़्टी सेंटर',repH:'घटना की रिपोर्ट करें',recH:'ऑडियो या वीडियो रिकॉर्ड करें',hl:'☎️ आपातकालीन हेल्पलाइन (भारत)',start:'टाइमर शुरू करें',imSafe:'मैं सुरक्षित हूँ',unsafe:'🚨 मुझे असुरक्षित लगता है',wb:'वापस स्वागत है',login:'लॉगिन',signup:'साइन अप',create:'खाता बनाएँ',plH:'सुरक्षित स्थान',pl1:'नज़दीकी मदद',pl2:'मेरे सुरक्षित स्थान',find:'खोजें',kH:'🏥 अस्पताल',kM:'💊 दवा की दुकान',kPo:'🚓 पुलिस थाना',kR:'🚆 रेलवे स्टेशन',kPe:'⛽ पेट्रोल पंप',nav:'रास्ता',call:'कॉल',ed:'बदलें',del:'हटाएँ',sC:'संपर्क',sS:'SOS बार',sR:'रिपोर्ट',sosAsk:'SOS चालू करें?',sosYes:'हाँ, SOS चालू करें',sosAll:'🚨 सब कुछ एक साथ करें',call112:'📞 अभी 112 पर कॉल करें',shareOnly:'📍 सिर्फ़ मेरी लोकेशन भेजें',cancel:'रद्द करें',sosOn:'SOS चालू है',safeStop:'मैं सुरक्षित हूँ, SOS बंद करें',callEm:'📞 112 पर कॉल करें (आपातकाल)',hosBtn:'🏥 नज़दीकी अस्पताल',pharBtn:'💊 नज़दीकी दवा की दुकान',pWait:'आपकी लोकेशन ली जा रही है…',pNoLoc:'लोकेशन की अनुमति नहीं मिली या उपलब्ध नहीं है। कृपया अनुमति दें और फिर कोशिश करें।',pNet:'पास की जगहें लोड नहीं हो सकीं। इंटरनेट जाँचें या नीचे Google Maps खोलें।',pGm:'🗺️ Google Maps में सब देखें',pNone:'इस दायरे में कुछ नहीं मिला। दायरा बढ़ाकर देखें।',you:'आप'},
+mr:{nHome:'मुख्यपृष्ठ',nContacts:'संपर्क',nWalk:'वॉक',nPlaces:'ठिकाणे',nSafety:'सुरक्षा',nReport:'तक्रार',nRecord:'रेकॉर्ड',nProfile:'प्रोफाइल',hello:'नमस्कार',sbLang:'भाषा',sbNotif:'सूचना',sbAct:'हालचालींचा इतिहास',sbFb:'अभिप्राय',sbBk:'बॅकअप काढा',sbTheme:'थीम बदला',sbInst:'अ‍ॅप इन्स्टॉल करा',fb:'💬 अभिप्राय',lo:'लॉगआउट',hH:'मदत फक्त एका दाबावर.',hP:'लवकर मदतीसाठी SOS दाबा. आधी तुम्ही खात्री करता आणि तुम्ही पाठवा बटण दाबेपर्यंत काहीही पाठवले जात नाही.',sos:'🚨 SOS आणीबाणी',cShare:'लोकेशन शेअर करा',cShareS:'माझे लोकेशन पाठवा',cFake:'खोटा कॉल',cFakeS:'वाईट परिस्थितीतून बाहेर पडा',cSir:'मोठा सायरन',cSirS:'अलार्म सुरू करण्यासाठी दाबा',cAud:'ऑडिओ रेकॉर्ड',cAudS:'व्हॉइस नोट जतन करा',cVid:'व्हिडिओ रेकॉर्ड',cVidS:'पुरावा जतन करा',cHos:'जवळचे रुग्णालय',cHosS:'तुमच्या जवळची रुग्णालये शोधा',cPl:'सुरक्षित ठिकाणे',cPlS:'रुग्णालय, पोलीस, रेल्वे, पेट्रोल पंप',cSf:'सेफ्टी सेंटर',cSfS:'हेल्पलाइन, टिप्स, संसाधने',tc:'👥 विश्वासू संपर्क',mng:'संपर्क जोडा किंवा व्यवस्थापित करा',vh:'🎙️ व्हॉइस SOS कोड',ml:'📍 माझे लोकेशन',det:'माझे लोकेशन शोधा',shr:'माझे लोकेशन शेअर करा',jh:'🚕 प्रवासाचा तपशील',ctH:'विश्वासू संपर्क',walkH:'सेफ वॉक टायमर',safeH:'सेफ्टी सेंटर',repH:'घटनेची तक्रार करा',recH:'ऑडिओ किंवा व्हिडिओ रेकॉर्ड करा',hl:'☎️ आणीबाणी हेल्पलाइन (भारत)',start:'टायमर सुरू करा',imSafe:'मी सुरक्षित आहे',unsafe:'🚨 मला असुरक्षित वाटते',wb:'पुन्हा स्वागत',login:'लॉगिन',signup:'साइन अप',create:'खाते तयार करा',plH:'सुरक्षित ठिकाणे',pl1:'जवळची मदत',pl2:'माझी सुरक्षित ठिकाणे',find:'शोधा',kH:'🏥 रुग्णालय',kM:'💊 औषधालय',kPo:'🚓 पोलीस ठाणे',kR:'🚆 रेल्वे स्टेशन',kPe:'⛽ पेट्रोल पंप',nav:'मार्ग',call:'कॉल',ed:'बदला',del:'हटवा',sC:'संपर्क',sS:'SOS वेळा',sR:'तक्रारी',sosAsk:'SOS सुरू करायचे?',sosYes:'हो, SOS सुरू करा',sosAll:'🚨 सर्वकाही एकत्र करा',call112:'📞 आता 112 वर कॉल करा',shareOnly:'📍 फक्त माझे लोकेशन पाठवा',cancel:'रद्द करा',sosOn:'SOS सुरू आहे',safeStop:'मी सुरक्षित आहे, SOS थांबवा',callEm:'📞 112 वर कॉल करा (आणीबाणी)',hosBtn:'🏥 जवळचे रुग्णालय',pharBtn:'💊 जवळचे औषधालय',pWait:'तुमचे लोकेशन घेतले जात आहे…',pNoLoc:'लोकेशन परवानगी नाकारली किंवा उपलब्ध नाही. कृपया परवानगी द्या आणि पुन्हा प्रयत्न करा.',pNet:'जवळची ठिकाणे लोड झाली नाहीत. इंटरनेट तपासा किंवा खाली Google Maps उघडा.',pGm:'🗺️ Google Maps मध्ये सर्व पहा',pNone:'या परिघात काही सापडले नाही. परिघ वाढवून पहा.',you:'तुम्ही'},
+gu:{nHome:'હોમ',nContacts:'સંપર્ક',nWalk:'વૉક',nPlaces:'સ્થળો',nSafety:'સુરક્ષા',nReport:'રિપોર્ટ',nRecord:'રેકોર્ડ',nProfile:'પ્રોફાઇલ',hello:'નમસ્તે',sbLang:'ભાષા',sbNotif:'સૂચનાઓ',sbAct:'પ્રવૃત્તિનો ઇતિહાસ',sbFb:'પ્રતિભાવ',sbBk:'બેકઅપ કાઢો',sbTheme:'થીમ બદલો',sbInst:'એપ ઇન્સ્ટોલ કરો',fb:'💬 પ્રતિભાવ',lo:'લૉગઆઉટ',hH:'મદદ બસ એક દબાણ દૂર છે.',hP:'ઝડપી મદદ માટે SOS દબાવો. પહેલા તમે પુષ્ટિ કરો છો અને તમે મોકલો બટન દબાવો નહીં ત્યાં સુધી કંઈ મોકલાતું નથી.',sos:'🚨 SOS કટોકટી',cShare:'લોકેશન શેર કરો',cShareS:'મારું લોકેશન મોકલો',cFake:'નકલી કૉલ',cFakeS:'ખરાબ પરિસ્થિતિમાંથી નીકળો',cSir:'મોટું સાયરન',cSirS:'એલાર્મ શરૂ કરવા દબાવો',cAud:'ઓડિયો રેકોર્ડ',cAudS:'વૉઇસ નોટ સાચવો',cVid:'વિડિયો રેકોર્ડ',cVidS:'પુરાવો સાચવો',cHos:'નજીકની હોસ્પિટલ',cHosS:'તમારી નજીકની હોસ્પિટલ શોધો',cPl:'સુરક્ષિત સ્થળો',cPlS:'હોસ્પિટલ, પોલીસ, રેલવે, પેટ્રોલ પંપ',cSf:'સેફ્ટી સેન્ટર',cSfS:'હેલ્પલાઇન, ટિપ્સ, સંસાધનો',tc:'👥 વિશ્વાસુ સંપર્કો',mng:'સંપર્ક ઉમેરો અથવા મેનેજ કરો',vh:'🎙️ વૉઇસ SOS કોડ',ml:'📍 મારું લોકેશન',det:'મારું લોકેશન શોધો',shr:'મારું લોકેશન શેર કરો',jh:'🚕 મુસાફરીની વિગતો',ctH:'વિશ્વાસુ સંપર્કો',walkH:'સેફ વૉક ટાઇમર',safeH:'સેફ્ટી સેન્ટર',repH:'ઘટનાની જાણ કરો',recH:'ઓડિયો અથવા વિડિયો રેકોર્ડ કરો',hl:'☎️ કટોકટી હેલ્પલાઇન (ભારત)',start:'ટાઇમર શરૂ કરો',imSafe:'હું સુરક્ષિત છું',unsafe:'🚨 મને અસુરક્ષિત લાગે છે',wb:'ફરી સ્વાગત છે',login:'લૉગિન',signup:'સાઇન અપ',create:'ખાતું બનાવો',plH:'સુરક્ષિત સ્થળો',pl1:'નજીકની મદદ',pl2:'મારા સુરક્ષિત સ્થળો',find:'શોધો',kH:'🏥 હોસ્પિટલ',kM:'💊 દવાની દુકાન',kPo:'🚓 પોલીસ સ્ટેશન',kR:'🚆 રેલવે સ્ટેશન',kPe:'⛽ પેટ્રોલ પંપ',nav:'રસ્તો',call:'કૉલ',ed:'ફેરફાર',del:'કાઢી નાખો',sC:'સંપર્ક',sS:'SOS વખત',sR:'રિપોર્ટ',sosAsk:'SOS ચાલુ કરવું?',sosYes:'હા, SOS ચાલુ કરો',sosAll:'🚨 બધું એકસાથે કરો',call112:'📞 હમણાં 112 પર કૉલ કરો',shareOnly:'📍 ફક્ત મારું લોકેશન મોકલો',cancel:'રદ કરો',sosOn:'SOS ચાલુ છે',safeStop:'હું સુરક્ષિત છું, SOS બંધ કરો',callEm:'📞 112 પર કૉલ કરો (કટોકટી)',hosBtn:'🏥 નજીકની હોસ્પિટલ',pharBtn:'💊 નજીકની દવાની દુકાન',pWait:'તમારું લોકેશન લેવાઈ રહ્યું છે…',pNoLoc:'લોકેશનની પરવાનગી મળી નથી અથવા ઉપલબ્ધ નથી. કૃપા કરીને પરવાનગી આપી ફરી પ્રયાસ કરો.',pNet:'નજીકની જગ્યાઓ લોડ થઈ નથી. ઇન્ટરનેટ તપાસો અથવા નીચે Google Maps ખોલો.',pGm:'🗺️ Google Mapsમાં બધું જુઓ',pNone:'આ વિસ્તારમાં કંઈ મળ્યું નથી. વિસ્તાર વધારીને જુઓ.',you:'તમે'}
+};
+let lang=LS.get('sk_lang','en');if(!L[lang])lang='en';
+const T=k=>(L[lang]&&L[lang][k])||L.en[k]||k;
+function applyLang(){document.documentElement.lang=lang;$$('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));$$('.lg').forEach(s=>s.value=lang)}
+function setLang(v){lang=v;LS.set('sk_lang',v);applyLang();if(D){rSt();rContacts();rMy()}}
+function initLang(){$$('.lg').forEach(s=>{s.textContent='';LN.forEach(([c,n])=>s.append(el('option',n,{value:c})))});applyLang()}
+
+/* auth */
+const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hp(pw,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return hx(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(s),iterations:100000,hash:'SHA-256'},k,256))}
+const salt=()=>hx(crypto.getRandomValues(new Uint8Array(12)));
+const showPw=c=>$$('.pw').forEach(i=>i.type=c.checked?'text':'password');
+function authMode(m){$('#fUp').hidden=m!=='up';$('#fIn').hidden=m!=='in';$('#fFg').hidden=m!=='fg';$$('.err').forEach(e=>e.textContent='')}
+async function signUp(){
+  const n=$('#sN').value.trim(),e=$('#sE').value.trim().toLowerCase(),p=$('#sM').value.replace(/\D/g,''),a=$('#sA').value,b=$('#sB').value,er=$('#sErr');er.textContent='';
+  if(!n)return er.textContent='Enter your full name.';
+  if(!/^\S+@\S+\.\S+$/.test(e))return er.textContent='Enter a valid email address.';
+  if(p.length<10)return er.textContent='Enter a 10 digit mobile number.';
+  if(a.length<6)return er.textContent='Password must be at least 6 characters.';
+  if(a!==b)return er.textContent='Passwords do not match.';
+  if(!crypto.subtle)return er.textContent='Needs https or localhost.';
+  const us=LS.get('sk_users',[]);if(us.some(u=>u.email===e))return er.textContent='This email is already registered. Please log in.';
+  const s=salt();us.push({email:e,phone:p,name:n,salt:s,hash:await hp(a,s)});LS.set('sk_users',us);LS.set('skd_'+e,blank(n,p));
+  enter(e,true,0,1)}
+async function logIn(){
+  const e=$('#lE').value.trim().toLowerCase(),er=$('#lErr');er.textContent='';
+  if(!crypto.subtle)return er.textContent='Login needs https or localhost.';
+  const u=LS.get('sk_users',[]).find(x=>x.email===e);
+  if(!u||await hp($('#lP').value,u.salt)!==u.hash)return er.textContent='Wrong email or password.';
+  enter(e,$('#lK').checked)}
+async function reset(){
+  const e=$('#fE').value.trim().toLowerCase(),p=$('#fM').value.replace(/\D/g,''),a=$('#fP').value,er=$('#fErr');er.textContent='';
+  if(!crypto.subtle)return er.textContent='Needs https or localhost.';
+  const us=LS.get('sk_users',[]),u=us.find(x=>x.email===e);
+  if(!u||u.phone!==p)return er.textContent='Email and mobile number do not match an account.';
+  if(a.length<6)return er.textContent='Password must be at least 6 characters.';
+  u.salt=salt();u.hash=await hp(a,u.salt);LS.set('sk_users',us);toast('Password changed. Please log in.');authMode('in')}
+function enter(e,keep,quiet,first){
+  me=e;const u=LS.get('sk_users',[]).find(x=>x.email===e);D=LS.get('skd_'+e,null)||blank(u.name,u.phone);
+  if(keep)localStorage.setItem('sk_sess',e);else{localStorage.removeItem('sk_sess');sessionStorage.setItem('sk_sess',e)}
+  $$('.pw').forEach(i=>i.value='');$('#auth').hidden=true;$('#app').hidden=false;
+  if(first)note('Welcome to Suraksha Kavach. Add your trusted contacts first.');
+  if(!quiet)act('Logged in');initApp();go('home')}
+function logout(){localStorage.removeItem('sk_sess');sessionStorage.removeItem('sk_sess');location.reload()}
+
+/* app shell */
+function initApp(){
+  const f=D.prof.name.split(' ')[0];$('#av').textContent=f[0].toUpperCase();$('#pn').textContent=D.prof.name;$('#sav').textContent=f[0].toUpperCase();$('#snm').textContent=D.prof.name;$('#sem').textContent=me;$('#pe').textContent=me;
+  $('#pName').value=D.prof.name;$('#pPhone').value=D.prof.phone;$('#pCity').value=D.prof.city||'';$('#pInfo').value=D.prof.info||'';
+  ['autoRec','siren','shake'].forEach(k=>$('#s_'+k).checked=!!D.set[k]);fillJ();fillV();cancelEdit();cnt();rSt();rContacts();rReports();rRecs();rNotes();rActs();rMy();fillF();if(D.set.shake)shakeOn(1)}
+function sb(o){$('#sb').classList.toggle('on',!!o);$('#scrim').classList.toggle('on',!!o)}
+function sbGo(v,t){sb(0);go(v);if(v==='me'&&t)tab(t);if(v==='feedback')rFb()}
+function go(v){$$('.sbn button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.v').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo({top:0});if(v==='record')rRecs();if(v==='home')rSt();if(v==='me')tab('pd');if(v==='places'){rMy();findPlaces()}}
+function tab(t){$$('.tp').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='nt'){D.notes.forEach(n=>n.r=1);save();cnt()}}
+const rSt=()=>{$('#greet').textContent=T('hello')+', '+D.prof.name.split(' ')[0]+' 👋';$('#st').innerHTML=[[T('sC'),D.contacts.length],[T('sS'),D.sos.length],[T('sR'),D.reports.length]].map(([n,v])=>'<div><b>'+v+'</b><span class="mu">'+n+'</span></div>').join('')};
+const rNotes=()=>lst($('#nl'),D.notes,n=>item(n.t,n.w),'No notifications yet.'),rActs=()=>lst($('#al'),D.acts,a=>item(a.t,a.w),'No activity yet.');
+const setS=(k,v)=>{D.set[k]=v;save()};
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.cd');if(!c||e.pointerType==='touch')return;const r=c.getBoundingClientRect();c.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*14+'deg) rotateX('+-((e.clientY-r.top)/r.height-.5)*14+'deg) translateZ(6px)'});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.cd');if(c)c.style.transform=''});
+
+/* profile and account */
+function savePD(){const n=$('#pName').value.trim(),p=$('#pPhone').value.replace(/\D/g,'');if(!n||p.length<10)return toast('Enter a name and 10 digit mobile number.');
+  D.prof={name:n,phone:p,city:$('#pCity').value.trim(),info:$('#pInfo').value.trim()};const us=LS.get('sk_users',[]),u=us.find(x=>x.email===me);u.name=n;u.phone=p;LS.set('sk_users',us);act('Updated personal details');save();initApp();toast('Details saved.')}
+async function chPw(){const o=$('#cpO').value,n=$('#cpN').value,c=$('#cpC').value,er=$('#cpE');er.textContent='';const us=LS.get('sk_users',[]),u=us.find(x=>x.email===me);
+  if(await hp(o,u.salt)!==u.hash)return er.textContent='Current password is wrong.';if(n.length<6)return er.textContent='New password must be at least 6 characters.';if(n!==c)return er.textContent='Passwords do not match.';
+  u.salt=salt();u.hash=await hp(n,u.salt);LS.set('sk_users',us);act('Changed password');$('#cpO').value=$('#cpN').value=$('#cpC').value='';toast('Password changed.')}
+function expData(){const a=el('a','',{href:URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'})),download:'suraksha-backup.json'});document.body.append(a);a.click();a.remove();toast('Backup downloaded.')}
+async function impData(f){if(!f)return;try{const d=JSON.parse(await f.text());if(!d.contacts||!d.prof)throw 0;D=Object.assign(blank('',''),d,{prof:D.prof});save();initApp();toast('Backup restored.')}catch(e){toast('Not a valid backup file.')}}
+async function delData(){if(!confirm('Delete all contacts, reports, recordings and history? Your account stays.'))return;const p=D.prof;D=blank(p.name,p.phone);save();
+  try{for(const x of await rq('readonly',o=>o.getAll()))if(x.u===me)await rq('readwrite',o=>o.delete(x.id))}catch(e){}initApp();toast('All data deleted.')}
+function delAcc(){if(!confirm('Delete your account and all its data permanently?'))return;LS.set('sk_users',LS.get('sk_users',[]).filter(u=>u.email!==me));localStorage.removeItem('skd_'+me);logout()}
+
+/* trusted contacts: add, edit, delete */
+let editI=-1;
+const cBtns=c=>{const d=el('div'),sp=()=>document.createTextNode(' ');d.append(el('a',T('call'),{href:'tel:'+c.phone}),sp(),el('a','SMS',{href:'sms:+'+pf(c.phone)}),sp(),el('a','WhatsApp',{href:'https://wa.me/'+pf(c.phone),target:'_blank'}));return d};
+function cancelEdit(){editI=-1;$('#cN').value=$('#cR').value=$('#cP').value='';$('#cH').textContent='Add a trusted contact';$('#cB').textContent='Save contact';$('#cX').hidden=true}
+function rContacts(){
+  lst($('#cl'),D.contacts,(c,i)=>{const b=el('div'),e=el('button',T('ed')),d=el('button',T('del'));
+    b.append(cBtns(c),e,document.createTextNode(' '),d);
+    e.onclick=()=>{editI=i;$('#cN').value=c.name;$('#cR').value=c.rel||'';$('#cP').value=c.phone;$('#cH').textContent='Edit contact';$('#cB').textContent='Update contact';$('#cX').hidden=false;scrollTo({top:0,behavior:'smooth'})};
+    d.onclick=()=>{if(!confirm('Delete '+c.name+'?'))return;D.contacts.splice(i,1);cancelEdit();act('Deleted contact '+c.name);save();rContacts();rSt()};
+    return item(c.name+(c.rel?' ('+c.rel+')':''),c.phone,b)},'No trusted contacts yet. Add someone you trust.');
+  ['#hc','#hc2'].forEach(s=>lst($(s),D.contacts,c=>item(c.name+(c.rel?' ('+c.rel+')':''),c.phone,cBtns(c)),'No contacts saved yet.'));
+  $('#wWho').textContent=D.contacts.length?'Alert goes to: '+D.contacts.map(c=>c.name).join(', ')+'.':'No contacts saved yet. Add contacts first.'}
+function addContact(){const n=$('#cN').value.trim(),p=$('#cP').value.trim(),r=$('#cR').value.trim();if(!n||pf(p).length<10)return toast('Enter a name and a valid mobile number.');
+  const c={name:n,phone:p,rel:r};if(editI>=0){D.contacts[editI]=c;act('Edited contact '+n)}else{D.contacts.push(c);act('Added contact '+n)}
+  save();cancelEdit();rContacts();rSt();toast('Contact saved.')}
+
+/* location and journey (shared only after the user confirms) */
+const getPos=()=>new Promise((ok,no)=>{if(!navigator.geolocation)return no({code:-1});const good=p=>ok(lastPos={lat:p.coords.latitude,lon:p.coords.longitude});
+  navigator.geolocation.getCurrentPosition(good,e=>{if(e.code===1)return no(e);navigator.geolocation.getCurrentPosition(good,no,{enableHighAccuracy:false,timeout:20000,maximumAge:600000})},{enableHighAccuracy:true,timeout:8000,maximumAge:60000})});
+function locMsg(e){const c=e&&e.code;
+  if(location.protocol==='file:'||!window.isSecureContext)return 'Browsers block location when the page is opened as a file. Open it with https (GitHub Pages, Netlify) or http://localhost, or type your area below.';
+  if(c===1)return 'Location is blocked. Tap the lock icon next to the address bar, set Location to Allow, then reload. Also turn on GPS on your phone. Or type your area below.';
+  return 'Could not get your location. Turn on GPS or location, check your internet, and try again. Or type your area below.'}
+const ml=p=>'https://www.google.com/maps?q='+p.lat+','+p.lon;
+function sendAll(m){if(!D.contacts.length)return open('https://wa.me/?text='+encodeURIComponent(m),'_blank');let b=0;D.contacts.forEach(c=>{if(!open('https://wa.me/'+pf(c.phone)+'?text='+encodeURIComponent(m),'_blank'))b=1});if(b)toast('Allow popups, then tap again.')}
+const jt=()=>{const j=D.journey;return j.d||j.n||j.r?'\nJourney: '+[j.v,j.n&&'No. '+j.n,j.r&&'Driver '+j.r+(j.p?' ('+j.p+')':''),j.d&&'To '+j.d].filter(Boolean).join(', '):''};
+let gmQ='',gmZ=16,curLink='',detLink='';
+function drawMap(){$('#mapBox').hidden=false;$('#gm').src='https://maps.google.com/maps?q='+encodeURIComponent(gmQ)+'&z='+gmZ+'&output=embed'}
+function zoomMap(d){if(!gmQ)return toast('Detect or search a location first.');gmZ=Math.max(3,Math.min(21,gmZ+d));drawMap()}
+function detectLoc(){
+  if(!navigator.geolocation){toast('Location is not supported on this device.');return Promise.resolve()}
+  detLink='';$('#locT').textContent='Waiting for your permission…';
+  return getPos().then(p=>{gmQ=p.lat+','+p.lon;gmZ=16;detLink=curLink=ml(p);drawMap();$('#locT').textContent='Latitude '+p.lat.toFixed(5)+', Longitude '+p.lon.toFixed(5)+'. Detected once, just now.';act('Detected my location');nbShow('hospital')})
+    .catch(()=>{$('#locT').textContent='Location permission was denied or is unavailable. You can still type a place below.'})}
+async function shareLink(text,url){
+  if(navigator.share){try{await navigator.share(url?{title:'My location',text,url}:{title:'My location',text});act('Opened the share menu');return}catch(e){if(e.name==='AbortError')return}}
+  const all=(text+' '+(url||'')).trim();
+  try{await navigator.clipboard.writeText(all);toast('Copied. Paste it in any app.')}catch(e){open('https://wa.me/?text='+encodeURIComponent(all),'_blank')}}
+async function shareMyLoc(){if(!confirm('Share your current location? Your browser may ask for permission, then you choose the app to share with.'))return;await detectLoc();if(detLink)shareLink('I am sharing my location.',detLink)}
+async function shareContacts(){if(!D.contacts.length)return toast('Add a trusted contact first.');if(!confirm('Open WhatsApp with your current location for '+D.contacts.length+' trusted contact(s)? You still tap Send in each chat.'))return;await detectLoc();if(!detLink)return toast('Could not get your location.');sendAll('I am sharing my location: '+detLink)}
+function copyLoc(){if(!curLink)return toast('Detect or search a location first.');navigator.clipboard.writeText(curLink).then(()=>toast('Google Maps link copied.')).catch(()=>toast(curLink))}
+function manualInfo(){const q=$('#mlQ').value.trim();if(!q){toast('Type an address, landmark or coordinates first.');return null}return{q,link:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}}
+function showManual(){const m=manualInfo();if(!m)return;gmQ=m.q;gmZ=16;curLink=m.link;drawMap()}
+function shareManual(){const m=manualInfo();if(m&&confirm('Share this place: '+m.q+'?'))shareLink('I am sharing this place: '+m.q,m.link)}
+function fillJ(){const j=D.journey;$('#jD').value=j.d||'';$('#jV').value=j.v||'Cab';$('#jN').value=j.n||'';$('#jR').value=j.r||'';$('#jP').value=j.p||''}
+const readJ=()=>({d:$('#jD').value.trim(),v:$('#jV').value,n:$('#jN').value.trim().toUpperCase(),r:$('#jR').value.trim(),p:$('#jP').value.trim()});
+function saveJ(){D.journey=readJ();act('Saved journey details');save();toast('Journey details saved.')}
+function clearJ(){D.journey={};save();fillJ();toast('Cleared.')}
+async function shareJ(){if(!D.contacts.length)return toast('Add a trusted contact first.');if(!confirm('Open WhatsApp with your journey details for your trusted contacts? You still tap Send in each chat.'))return;D.journey=readJ();save();let p=lastPos;if(!p)try{p=await getPos()}catch(e){}sendAll('I am starting a journey.'+jt()+(p?'\nMy location: '+ml(p):''))}
+
+/* safe places: same Google map system as My location */
+let pCat='hospital',pQ='',pZ=14,pDir=null;
+const QW={hospital:'hospital',pharmacy:'pharmacy',police:'police station',railway:'railway station',petrol:'petrol pump'};
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const dirL=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
+const nearL=(c,p)=>'https://www.google.com/maps/search/'+c+(p?'/@'+p.lat+','+p.lon+',14z':'');
+function pTab(c){pCat=c;$$('#pcat button').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
+function pDraw(){$('#pBox').hidden=false;$('#pGm').src=pDir?'https://maps.google.com/maps?saddr='+encodeURIComponent(pDir.s)+'&daddr='+encodeURIComponent(pDir.d)+'&z='+pZ+'&output=embed':'https://maps.google.com/maps?q='+encodeURIComponent(pQ)+'&z='+pZ+'&output=embed'}
+function pZoom(d){if(!pQ&&!pDir)return toast('Tap Find first.');pZ=Math.max(3,Math.min(21,pZ+d));pDraw()}
+function pOpen(){if(pDir)return open('https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(pDir.s)+'&destination='+encodeURIComponent(pDir.d),'_blank');if(!pQ)return toast('Tap Find first.');open('https://www.google.com/maps/search/'+encodeURIComponent(pQ),'_blank')}
+async function findPlaces(){
+  const e=$('#pE');e.textContent=T('pWait');let p=null,er=null;
+  try{p=await getPos()}catch(x){er=x;p=lastPos}
+  const area=$('#pA').value.trim();
+  if(p)pQ=QW[pCat]+' near '+p.lat+','+p.lon;else if(area)pQ=QW[pCat]+' near '+area;else if(D.prof.city)pQ=QW[pCat]+' near '+D.prof.city;else{e.textContent=locMsg(er);return}
+  e.textContent=p?'':locMsg(er);pDir=null;pZ=14;pDraw();rMy();act('Searched nearby: '+pCat)}
+function searchArea(){const a=$('#pA').value.trim();if(!a)return toast('Type your area or city first.');pQ=QW[pCat]+' near '+a;pDir=null;pZ=14;$('#pE').textContent='';pDraw();act('Searched '+pCat+' near '+a)}
+function quick(c){pTab(c);go('places')}
+function nbShow(c){if(!lastPos)return;$$('#nbTabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));$('#nbBox').hidden=false;$('#nbGm').src='https://maps.google.com/maps?q='+encodeURIComponent((QW[c]||c)+' near '+lastPos.lat+','+lastPos.lon)+'&z=14&output=embed'}
+const llOf=q=>{const m=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);return m?{la:+m[1],lo:+m[2]}:null};
+async function myRoute(x){
+  let p=lastPos;if(!p)try{p=await getPos()}catch(e){return toast(locMsg(e))}
+  pDir={s:p.lat+','+p.lon,d:x.la!=null?x.la+','+x.lo:x.q};pZ=13;pDraw();$('#pBox').scrollIntoView({behavior:'smooth'});act('Route to '+x.n)}
+function rMy(){D.places=D.places||[];
+  lst($('#myl'),D.places,(x,i)=>{const b=el('div'),r=el('button','Route'),m=el('button','Map'),s=el('button','Share'),d=el('button',T('del'));
+    r.onclick=()=>myRoute(x);
+    m.onclick=()=>{pDir=null;pQ=x.q;pZ=16;pDraw();$('#pBox').scrollIntoView({behavior:'smooth'})};
+    b.append(r,document.createTextNode(' '),el('a',T('nav'),{href:dirL(x.q),target:'_blank'}),document.createTextNode(' '),m,document.createTextNode(' '),s,document.createTextNode(' '),d);
+    s.onclick=()=>shareLink('Safe place: '+x.n+' ('+x.q+')','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.q));
+    d.onclick=()=>{if(!confirm('Delete '+x.n+'?'))return;D.places.splice(i,1);save();rMy()};
+    const km=lastPos&&x.la!=null?' · ~'+hav(lastPos.lat,lastPos.lon,x.la,x.lo).toFixed(1)+' km from you':'';
+    return item(x.n,x.q+km,b)},'No saved places yet.')}
+async function addMy(){const n=$('#mPn').value.trim(),q=$('#mPq').value.trim();if(!n||!q)return toast('Enter a name and an address or coordinates.');
+  const x={n,q},c=llOf(q);
+  if(c){x.la=c.la;x.lo=c.lo}else{try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));const j=await r.json();if(j[0]){x.la=+j[0].lat;x.lo=+j[0].lon}}catch(e){}}
+  D.places=D.places||[];D.places.push(x);act('Saved safe place '+n);save();$('#mPn').value=$('#mPq').value='';rMy();toast(x.la!=null?'Place saved.':'Place saved. Distance needs an exact address or coordinates.')}
+async function myHere(){try{const p=await getPos();$('#mPq').value=p.lat.toFixed(6)+','+p.lon.toFixed(6)}catch(e){toast(T('pNoLoc'))}}
+
+/* SOS: confirm first, never claim a message was sent (no backend confirms delivery) */
+let sosT=null,sosR='sos',ac=null,sir=null,osc=null,ringT=null,callC=null,dialed=false,dialT=null;
+function sirenOn(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();osc=ac.createOscillator();const g=ac.createGain();g.gain.value=.4;osc.type='square';osc.connect(g);g.connect(ac.destination);osc.start();let h=0;sir=setInterval(()=>osc.frequency.value=(h=!h)?950:620,450);$('#sirL').textContent='Siren on. Tap to stop'}catch(e){toast('Siren not supported.')}}
+function sirenOff(){clearInterval(sir);sir=null;if(osc){try{osc.stop()}catch(e){}osc=null}$('#sirL').textContent=T('cSirS')}
+const sirTxt=()=>sir?'🔊 Stop loud siren':'🔊 Loud siren';
+function sirBtn(){const b=el('button',sirTxt(),{className:'b a'});b.onclick=()=>{sir?sirenOff():sirenOn();b.textContent=sirTxt()};return b}
+const nearBtns=()=>[el('a',T('hosBtn'),{className:'b a w',href:nearL('hospital',lastPos),target:'_blank'}),el('a',T('pharBtn'),{className:'b a w',href:nearL('pharmacy',lastPos),target:'_blank'})];
+function dial112(){clearTimeout(dialT);if(dialed)return;dialed=true;location.href='tel:112'}
+function sosAll(){dialed=false;clearTimeout(dialT);dialT=setTimeout(()=>{if($('#sosOv').classList.contains('on'))dial112()},4000);act('SOS: everything at once');fireSOS(true)}
+function startSOS(r){
+  sosR=r||'sos';clearInterval(sosT);const b=$('#oA');b.textContent='';$('#oX').textContent=T('cancel');$('#oC').hidden=false;$('#sosOv').classList.add('on');
+  if(sosR==='walk'||sosR==='voice'||sosR==='shake'){let n=5,v=sosR!=='walk';$('#oT').textContent=sosR==='shake'?'Shake detected. SOS starting in':v?'Voice code heard. SOS starting in':'No check-in. SOS starting in';$('#oC').textContent=n;$('#oM').textContent=v?'Tap Cancel if this was a mistake.':'Tap Cancel if you are safe.';
+    sosT=setInterval(()=>{$('#oC').textContent=--n;if(n<=0){clearInterval(sosT);fireSOS()}},1000);return}
+  $('#oT').textContent=T('sosAsk');$('#oC').textContent='112';
+  $('#oM').textContent='India emergency number: 112. If you are in danger, call it now. "Do everything at once" starts the loud siren, activates SOS and opens the 112 dialer. Nothing is sent until you tap a send button.';
+  const al=el('button',T('sosAll'),{className:'b r'}),y=el('button',T('sosYes'),{className:'b a'}),s=el('button',T('shareOnly'),{className:'b a'});
+  al.onclick=sosAll;y.onclick=()=>fireSOS();s.onclick=shareMyLoc;
+  b.append(al,y,el('a',T('call112'),{className:'b n w',href:'tel:112'}),s,...nearBtns(),sirBtn())}
+function cancelSOS(){clearInterval(sosT);clearTimeout(dialT);dialed=true;sirenOff();if(rec&&recAuto)stopRec();$('#sosOv').classList.remove('on')}
+async function fireSOS(all){
+  clearInterval(sosT);$('#oT').textContent=T('sosOn');$('#oC').hidden=true;$('#oX').textContent=T('safeStop');$('#oA').textContent='';
+  if((D.set.siren||all)&&!sir)sirenOn();if(D.set.autoRec)startRec('audio',1);
+  let m=({walk:'SAFE WALK ALERT! I did not check in and may be unsafe.',unsafe:'EMERGENCY! I feel unsafe and need help.',voice:'EMERGENCY! I said my voice code and need help.',shake:'EMERGENCY! I shook my phone to call for help.'})[sosR]||'EMERGENCY! I need help.',p=lastPos,old=0;
+  $('#oM').textContent='Getting your location…';try{p=await getPos()}catch(e){old=1}
+  m+=p?(old?' Last known location: ':' My live location: ')+ml(p):' (Location unavailable)';m+=jt();
+  D.sos.unshift({w:now(),loc:p,why:sosR});act('SOS activated ('+sosR+'). Delivery not confirmed.');note('SOS was activated on this device. The app cannot confirm that any message was delivered.');rSt();
+  const b=$('#oA');b.textContent='';
+  $('#oM').textContent=all?'Siren is on and SOS is active. Your phone dialer is opening for 112: press the green call button. Come back here and tap a send button. No alert has been sent yet, and this app cannot confirm delivery.':'SOS is active on this device. No alert has been sent yet, and this app cannot confirm delivery. Call 112, or tap a button to send your message.';
+  b.append(el('a',T('callEm'),{className:'b r w',href:'tel:112'}));
+  const sh=el('button','📍 Share location (choose app)',{className:'b a'});sh.onclick=()=>shareLink(m,'');b.append(sh,...nearBtns(),sirBtn());
+  if(D.contacts.length>1){const a=el('button','WhatsApp ALL contacts ('+D.contacts.length+')',{className:'b n'});a.onclick=()=>sendAll(m);b.append(a)}
+  D.contacts.forEach(c=>b.append(el('a','WhatsApp: '+c.name,{className:'b n w',href:'https://wa.me/'+pf(c.phone)+'?text='+encodeURIComponent(m),target:'_blank'}),el('a','SMS: '+c.name,{className:'b a w',href:'sms:'+c.phone+'?body='+encodeURIComponent(m)})));
+  if(!D.contacts.length)b.append(el('p','No trusted contacts saved. Add one in Contacts.',{className:'mu'}));
+  if(all===true&&$('#sosOv').classList.contains('on'))dial112()}
+
+/* shake to SOS (foreground only: browsers do not allow motion access in the background) */
+let shkOn=0,shkT=0,shkN=0;
+function shk(e){const a=e.accelerationIncludingGravity;if(!a||!me)return;const g=Math.hypot(a.x||0,a.y||0,a.z||0);if(Math.abs(g-9.8)<16)return;const t=Date.now();if(t-shkT<250)return;shkN=t-shkT<1500?shkN+1:1;shkT=t;if(shkN>=3){shkN=0;if(!$('#sosOv').classList.contains('on')){act('Shake detected');startSOS('shake')}}}
+function shakeOn(q){if(shkOn)return;if(q&&window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)return;addEventListener('devicemotion',shk);shkOn=1}
+function shakeOff(){removeEventListener('devicemotion',shk);shkOn=0}
+async function setShake(v){
+  if(!v){D.set.shake=false;save();shakeOff();return}
+  if(!('DeviceMotionEvent' in window)){$('#s_shake').checked=false;return toast('Shake is not supported on this device.')}
+  if(DeviceMotionEvent.requestPermission){try{if(await DeviceMotionEvent.requestPermission()!=='granted')throw 0}catch(e){$('#s_shake').checked=false;return toast('Motion permission was denied.')}}
+  D.set.shake=true;save();shakeOn();toast('Shake to SOS is on. Keep this page open.')}
+
+/* theme and install */
+let theme=LS.get('sk_theme','dark'),instEv=null;
+function applyTheme(){document.documentElement.dataset.theme=theme;const t=$('#sbTI');if(t)t.textContent=theme==='dark'?'🌙':'☀️';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='dark'?'#0b0a24':'#f4f3ff'}
+function toggleTheme(){theme=theme==='dark'?'light':'dark';LS.set('sk_theme',theme);applyTheme()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#sbInst').hidden=false});
+function installApp(){if(!instEv)return toast('Use your browser menu: Add to Home screen.');instEv.prompt();instEv=null;$('#sbInst').hidden=true}
+
+/* fake call */
+const TONES={classic:[700,.25,350,1200],soft:[520,.12,500,1800],fast:[880,.25,180,700]};
+function beep(t){try{const k=TONES[t]||TONES.classic;ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=k[1];o.frequency.value=k[0];o.connect(g);g.connect(ac.destination);o.start();setTimeout(()=>o.stop(),k[2])}catch(e){}}
+function setAv(el2,photo,emoji){el2.style.background=photo?'url('+photo+') center/cover':'';el2.textContent=photo?'':emoji}
+function fillF(){D.fake=D.fake||{};$('#fcName').value=D.fake.name||'';$('#fcTone').value=D.fake.tone||'classic';setAv($('#fcPrev'),D.fake.photo,'👩')}
+function fcSave(){D.fake=D.fake||{};D.fake.name=$('#fcName').value.trim();D.fake.tone=$('#fcTone').value;act('Saved fake call settings');save();toast('Fake call saved.')}
+function fcClear(){D.fake=D.fake||{};delete D.fake.photo;save();setAv($('#fcPrev'),null,'👩')}
+function fcPhoto(f){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);URL.revokeObjectURL(u);D.fake=D.fake||{};D.fake.photo=c.toDataURL('image/jpeg',.8);save();setAv($('#fcPrev'),D.fake.photo,'👩');toast('Photo saved. Tap Save fake call too.')};im.onerror=()=>toast('Could not read that image.');im.src=u}
+function openFake(){const f=D.fake||{},t=f.tone||'classic';$('#fcN').textContent=f.name||'Mummy';setAv($('#fcAv'),f.photo,'👩');$('#fcS').textContent='Incoming call…';$('#fcT').textContent='';$('#fcB').hidden=false;$('#fcE').hidden=true;$('#callOv').classList.add('on');beep(t);clearInterval(ringT);ringT=setInterval(()=>beep(t),(TONES[t]||TONES.classic)[3]);navigator.vibrate&&navigator.vibrate([400,200,400])}
+function acceptFake(){clearInterval(ringT);let s=0;$('#fcS').textContent='On call';$('#fcB').hidden=true;$('#fcE').hidden=false;callC=setInterval(()=>$('#fcT').textContent=fm(++s),1000)}
+function endFake(){clearInterval(ringT);clearInterval(callC);$('#callOv').classList.remove('on')}
+
+/* safe walk */
+let wT=null,wL=0,wW=null;
+function startWalk(){stopWalk();const m=$('#wM').value;wL=+m*60;$('#wC').textContent=fm(wL);$('#wS').textContent='Walk timer is on.';
+  if(navigator.geolocation)wW=navigator.geolocation.watchPosition(p=>lastPos={lat:p.coords.latitude,lon:p.coords.longitude},()=>{},{enableHighAccuracy:true,maximumAge:5000});
+  wT=setInterval(()=>{$('#wC').textContent=fm(--wL);if(wL<=0){stopWalk();startSOS('walk')}},1000);act('Started safe walk ('+m+' min)');
+  if($('#wN').checked&&D.contacts.length)sendAll('I am starting a safe walk ('+m+' min timer).'+(lastPos?' My location: '+ml(lastPos):''));toast('Timer started. Tap "I am safe" when you arrive.')}
+function stopWalk(safe){clearInterval(wT);wT=null;if(wW!==null&&navigator.geolocation)navigator.geolocation.clearWatch(wW);wW=null;$('#wS').textContent='';if(safe){$('#wC').textContent='--:--';act('Reached safely');toast('Glad you are safe.')}}
+function unsafe(){stopWalk();startSOS('unsafe')}
+
+/* reports */
+function rReports(){lst($('#rl'),D.reports,(r,i)=>{const d=el('button',T('del'));d.onclick=()=>{D.reports.splice(i,1);save();rReports();rSt()};return item(r.type,r.w+' - '+r.text,d)},'No reports yet.')}
+function addReport(){const t=$('#rT').value.trim();if(!t)return toast('Describe the incident first.');D.reports.unshift({type:$('#rY').value,text:t,w:now(),loc:lastPos});act('Filed report: '+$('#rY').value);note('Report saved on this device: '+$('#rY').value);$('#rT').value='';rReports();rSt();toast('Report saved on this device.')}
+
+/* recorder (recordings live in IndexedDB) */
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('SKrec',1);r.onupgradeneeded=()=>r.result.createObjectStore('r',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=no});
+const rq=(m,f)=>idb.then(d=>new Promise((ok,no)=>{const t=d.transaction('r',m),q=f(t.objectStore('r'));t.oncomplete=()=>ok(q&&q.result);t.onerror=no}));
+let rec=null,recAuto=0,recK='audio',rClk=null,rS=0,urls=[];
+function setKind(k){if(rec)return;recK=k;$('#kA').className='b'+(k==='audio'?'':' a');$('#kV').className='b'+(k==='video'?'':' a');$('#cam').hidden=k!=='video'}
+function stopRec(){rec&&rec.state!=='inactive'&&rec.stop()}
+async function startRec(k,auto){
+  if(rec)return toast('Already recording.');
+  if(!navigator.mediaDevices||!window.MediaRecorder)return toast('Recording is not supported here.');
+  let s;try{s=await navigator.mediaDevices.getUserMedia(k==='video'?{audio:true,video:{facingMode:$('#cam').value}}:{audio:true})}catch(e){return toast('Allow mic and camera access. Needs https or localhost.')}
+  const mt=['video/webm','audio/webm','video/mp4','audio/mp4'].find(t=>t.startsWith(k)&&MediaRecorder.isTypeSupported(t))||'',ch=[],r=mt?new MediaRecorder(s,{mimeType:mt}):new MediaRecorder(s);
+  rec=r;recAuto=auto||0;rS=0;r.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  r.onstop=async()=>{clearInterval(rClk);s.getTracks().forEach(t=>t.stop());const ty=r.mimeType||mt||k+'/webm',au=recAuto;rec=null;recAuto=0;$('#pv').srcObject=null;$('#pv').hidden=true;$('#rb').textContent='● Start recording';
+    try{await rq('readwrite',o=>o.add({u:me,k,ty,blob:new Blob(ch,{type:ty}),s:rS,w:now(),auto:au}));act('Saved '+k+' recording');toast('Recording saved.')}catch(e){toast('Could not save the recording.')}rRecs()};
+  r.start(1000);if(k==='video'){$('#pv').srcObject=s;$('#pv').hidden=false;$('#pv').play().catch(()=>{})}
+  $('#rc').textContent='00:00';$('#rb').textContent='■ Stop and save';rClk=setInterval(()=>$('#rc').textContent=fm(++rS),1000)}
+async function rRecs(){let a;try{a=(await rq('readonly',o=>o.getAll())).filter(x=>x.u===me).reverse()}catch(e){return}urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  lst($('#rl2'),a,x=>{const u=URL.createObjectURL(x.blob),b=el('div'),d=el('button',T('del')),w=el('div');urls.push(u);
+    b.append(el('a','Download',{href:u,download:'suraksha-'+x.k+'-'+x.id+'.'+(x.ty.includes('mp4')?(x.k==='video'?'mp4':'m4a'):'webm')}),document.createTextNode(' '));
+    d.onclick=async()=>{await rq('readwrite',o=>o.delete(x.id));rRecs()};b.append(d);
+    w.append(item((x.k==='video'?'🎥 Video':'🎙️ Audio')+(x.auto?' (SOS)':''),x.w+', '+fm(x.s),b),el(x.k==='video'?'video':'audio','',{controls:true,src:u,style:'width:100%;margin-top:8px;border-radius:12px'}));return w},'No recordings yet.')}
+
+/* voice SOS code: listens only after the user taps a mic button and confirms */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let vr=null,vOn=false,vWL=null,vBadge=null,vsr=null;
+const vNorm=s=>s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+function fillV(){const v=D.voice||{};$('#vC').value=v.code||'';$('#vL').value=v.lang||'en-IN'}
+function vSave(){const c=$('#vC').value.trim();if(c&&vNorm(c).length<4)return toast('Choose a longer code (at least 4 letters).');
+  D.voice={code:c,lang:$('#vL').value};act(c?'Saved voice SOS code':'Removed voice SOS code');save();if(vOn)vStop();toast(c?'Code saved. Tap Start listening to use it.':'Code removed.')}
+function vSpeak(){
+  const b=$('#vM'),h=$('#vH');
+  if(!SR)return toast('Speaking the code is not supported in this browser. Try Chrome, or type it.');
+  if(vOn)return toast('Stop listening first, then speak your code.');
+  if(vsr){try{vsr.stop()}catch(x){}return}
+  if(!confirm('Allow the microphone for a few seconds to hear your code? Your browser may send the audio to its speech service.'))return;
+  const r=new SR();vsr=r;r.lang=$('#vL').value;r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
+  let got=false;
+  r.onresult=e=>{const t=(e.results[0][0].transcript||'').trim();if(t){got=true;$('#vC').value=t;h.textContent='Heard: "'+t+'". Tap Save code to keep it, or tap the mic and speak again.'}};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Microphone permission was denied.');else if(e.error==='network')toast('Voice recognition needs an internet connection.')};
+  r.onend=()=>{vsr=null;b.textContent='🎤 Speak SOS Code';if(!got)h.textContent='Could not hear a code. Try again, or type it.'};
+  try{r.start();b.textContent='🎤 Listening… say your code (tap to stop)';h.textContent='Say your secret code now.'}catch(x){vsr=null;toast('Could not start the microphone.')}}
+function vToggle(){vOn?vStop():vStart()}
+function vStart(){
+  if(!SR)return toast('Voice trigger is not supported in this browser. Try Chrome.');
+  const v=D.voice||{},c=vNorm(v.code||'');if(!c)return toast('Save your secret code first.');
+  if(!confirm('Allow this page to listen through your microphone while it is open? Your browser may send the audio to its speech service. Listening stops when you tap Stop or close the page.'))return;
+  if(vsr){try{vsr.stop()}catch(x){}}
+  vr=new SR();vr.continuous=true;vr.interimResults=true;vr.lang=v.lang||'en-IN';
+  vr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(vNorm(e.results[i][0].transcript).includes(c)){vTrig();return}};
+  vr.onend=()=>{if(vOn)try{vr.start()}catch(x){}};
+  vr.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){vStop();toast('Microphone permission was denied.')}};
+  try{vr.start()}catch(x){return toast('Could not start listening.')}
+  vOn=true;$('#vB').textContent='Stop listening';$('#vS').textContent='🎙️ Listening for your code. Keep this page open and the screen on.';
+  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>vWL=l).catch(()=>{});
+  vBadge=el('div','🎙️ Listening for your code · tap to stop',{style:'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:45;background:#119e6c;color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer'});
+  vBadge.onclick=vStop;document.body.append(vBadge);act('Started listening for voice code')}
+function vStop(){
+  vOn=false;try{vr&&vr.stop()}catch(x){}vr=null;if(vWL){vWL.release().catch(()=>{});vWL=null}
+  if(vBadge){vBadge.remove();vBadge=null}
+  $('#vB').textContent='Start listening';$('#vS').textContent='Listening is off. It only starts when you tap the button, and stops when you tap again or close this page.'}
+function vTrig(){if($('#sosOv').classList.contains('on'))return;vStop();act('Voice code heard');startSOS('voice')}
+
+/* feedback */
+const FEEDBACK_EMAIL='surendrapoonara@gmail.com'; /* apna email yahan likho, jaise 'you@gmail.com', to submit ke baad email app khulega */
+let fbR=0;
+function stars(){const s=$('#stars');s.textContent='';for(let i=1;i<=5;i++){const x=el('span',i<=fbR?'★':'☆',{style:'color:'+(i<=fbR?'#ffb547':'#a5a8d6')});x.onclick=()=>{fbR=i;stars()};s.append(x)}}
+function rFb(){stars();lst($('#fbl'),D.fb||[],(f,i)=>{const d=el('button',T('del'));d.onclick=()=>{D.fb.splice(i,1);save();rFb()};return item('★'.repeat(f.r)+' '+f.t,f.w+' - '+f.m,d)},'No feedback yet.')}
+function sendFb(){
+  const m=$('#fbM').value.trim(),er=$('#fbE');er.textContent='';
+  if(!fbR)return er.textContent='Please tap the stars to give a rating.';
+  if(m.length<5)return er.textContent='Please write a short message.';
+  D.fb=D.fb||[];const f={r:fbR,t:$('#fbT').value,m,w:now()};D.fb.unshift(f);act('Wrote feedback ('+f.t+', '+f.r+' stars)');save();
+  $('#fbM').value='';fbR=0;rFb();
+  if(FEEDBACK_EMAIL){location.href='mailto:'+FEEDBACK_EMAIL+'?subject='+encodeURIComponent('Suraksha Kavach feedback: '+f.t)+'&body='+encodeURIComponent(f.r+'/5 stars\n\n'+m+'\n\nFrom: '+D.prof.name);toast('Saved. Your email app opened. Press Send there.')}
+  else toast('Thank you! Feedback saved on this device.')}
+
+/* hidden credits: tap "quantech" 5 times in a row */
+let qtN=0,qtT=null;
+function qtTap(){qtN++;clearTimeout(qtT);qtT=setTimeout(()=>qtN=0,1500);if(qtN>=5){qtN=0;qtShow()}}
+function qtShow(){  const p=$('#qtPop'),c=$('#qtCard');p.style.display='flex';c.style.opacity='0';c.style.transform='scale(.85) translateY(20px)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.opacity='1';c.style.transform='scale(1) translateY(0)'}));
+  navigator.vibrate&&navigator.vibrate(30)}
+function qtHide(){$('#qtPop').style.display='none'}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){qtHide();sb(0)}});
+
+/* start */
+initLang();applyTheme();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const s0=localStorage.getItem('sk_sess')||sessionStorage.getItem('sk_sess');
+if(s0&&LS.get('sk_users',[]).some(u=>u.email===s0))enter(s0,!!localStorage.getItem('sk_sess'),1);else{$('#auth').hidden=false;authMode('in')}
+</script></body></html>
