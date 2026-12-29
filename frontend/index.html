@@ -732,3 +732,102 @@ nav button[data-v="me"]{display:none}
   addDots();
 })();
 </script>
+<style>
+video#pv{object-fit:contain}
+</style>
+
+<script>
+(function(){
+  /* 1. BACK CAMERA FIX */
+  const md=navigator.mediaDevices;
+  if(md&&md.getUserMedia){
+    const original=md.getUserMedia.bind(md);
+    md.getUserMedia=async function(c){
+      if(c.video&&c.video.facingMode==='environment'){
+        try{
+          return await original({audio:c.audio,video:{facingMode:{exact:'environment'}}});
+        }catch(e){
+          const all=await md.enumerateDevices();
+          const back=all.find(d=>d.kind==='videoinput'&&/back|rear|environment/i.test(d.label));
+          if(back) return original({audio:c.audio,video:{deviceId:{exact:back.deviceId}}});
+          toast('Back camera not available. Open this site in Chrome.');
+        }
+      }
+      return original(c);
+    };
+  }
+  document.getElementById('cam').addEventListener('change',()=>{
+    if(rec) toast('Stop this recording, then start again to switch camera.');
+  });
+
+  /* 2. SAFE PLACES: CURRENT LOCATION BUTTON */
+  const near=document.createElement('button');
+  near.className='b n w';
+  near.textContent='📍 Use my current location';
+  near.onclick=async function(){
+    const msg=document.getElementById('pE');
+    msg.textContent='Getting your location…';
+    try{
+      const p=await getPos();
+      msg.textContent='Showing places near your current location. Tap a category above to change.';
+      document.getElementById('pA').value='';
+      pQ=QW[pCat]+' near '+p.lat+','+p.lon;
+      pDir=null;
+      pZ=15;
+      pDraw();
+      document.getElementById('pBox').scrollIntoView({behavior:'smooth'});
+    }catch(e){
+      msg.textContent=locMsg(e);
+    }
+  };
+  document.getElementById('pcat').after(near);
+
+  /* 3. FAKE CALL: APNI RINGTONE */
+  const box=document.createElement('div');
+  box.innerHTML='<label>My own ringtone (audio file, max 5 MB)</label><input type="file" accept="audio/*"><button class="b a">Remove my ringtone</button>';
+  document.getElementById('fcTone').after(box);
+  const input=box.querySelector('input');
+  const remove=box.querySelector('button');
+
+  input.onchange=async function(){
+    const f=input.files[0];
+    if(!f) return;
+    if(f.size>5*1024*1024) return toast('Choose a file smaller than 5 MB.');
+    try{
+      await rq('readwrite',o=>o.put({id:'ring_'+me,u:'ring_'+me,blob:f}));
+      toast('Ringtone saved.');
+    }catch(e){toast('Could not save the ringtone.');}
+    input.value='';
+  };
+  remove.onclick=async function(){
+    await rq('readwrite',o=>o.delete('ring_'+me));
+    toast('Ringtone removed.');
+  };
+
+  let tune=null;
+  function stopTune(){
+    if(!tune) return;
+    tune.pause();
+    URL.revokeObjectURL(tune.src);
+    tune=null;
+  }
+
+  const oldBeep=window.beep, oldOpen=window.openFake,
+        oldAccept=window.acceptFake, oldEnd=window.endFake;
+
+  window.beep=function(t){
+    if(!tune) return oldBeep(t);
+    if(tune.paused) tune.play().catch(()=>oldBeep(t));
+  };
+  window.openFake=async function(){
+    stopTune();
+    try{
+      const x=await rq('readonly',o=>o.get('ring_'+me));
+      if(x){tune=new Audio(URL.createObjectURL(x.blob));tune.loop=true;}
+    }catch(e){}
+    oldOpen();
+  };
+  window.acceptFake=function(){stopTune();oldAccept();};
+  window.endFake=function(){stopTune();oldEnd();};
+})();
+</script>
