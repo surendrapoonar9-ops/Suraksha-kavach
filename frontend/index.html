@@ -50,7 +50,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-ar
 nav button{border:0;background:none;font-size:11px;color:var(--mu);padding:4px 5px;flex:1;min-width:44px}nav span{display:block;font-size:21px}nav em{display:block;font-style:normal}nav .on{color:#fff;font-weight:700}
 .ov{display:none;position:fixed;inset:0;z-index:30;background:#070620f2;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto}.ov.on{display:flex}.ov>div{width:100%;max-width:420px}.ov .b{width:100%;margin:8px 0 0}
 .cnt{font:800 110px/1 system-ui;color:#ff4d6d;animation:pu 1s infinite}@keyframes pu{50%{transform:scale(1.08)}}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1b1340;border:1px solid var(--bd);padding:12px 18px;border-radius:12px;z-index:40;display:none;font-size:14px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1b1340;border:1px solid var(--bd);padding:12px 18px;border-radius:12px;z-index:80;display:none;font-size:14px}
 .st b{background:linear-gradient(135deg,#fff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .menu{flex:none;border:1px solid var(--bd);background:var(--gl);border-radius:12px;width:42px;height:42px;font-size:20px;line-height:1}
 #sb{position:fixed;top:0;left:0;bottom:0;width:min(86vw,320px);z-index:50;transform:translateX(-105%);transition:transform .28s ease;background:linear-gradient(180deg,#1d1558f5,#0d0a2ef5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--bd);padding:calc(16px + env(safe-area-inset-top,0px)) 14px 24px;overflow-y:auto;box-shadow:20px 0 60px #000a}
@@ -153,7 +153,7 @@ nav button{border:0;background:none;font-size:11px;color:var(--mu);padding:4px 5
 <section class="v on" id="v-home">
 <div class="g hero"><div><small class="mu" id="greet"></small><h2 data-i="hH">Help is one press away.</h2><p data-i="hP">Press SOS to get help fast. You confirm first, and nothing is sent until you tap a send button.</p><div class="sosw"><button class="sos" onclick="startSOS()" data-i="sos">🚨 SOS Emergency</button></div></div><div class="st" id="st"></div></div>
 <div class="cards">
-<button class="g cd" onclick="quick('hospital')"><i>🏥</i><b data-i="cHos">Nearest hospital</b><span class="mu" data-i="cHosS">Find hospitals near you</span></button>
+<button class="g cd" onclick="go('journey')"><i>🚕</i><b data-i="jC">Journey details</b><span class="mu" data-i="jCS">Share your trip with contacts</span></button>
 <button class="g cd" onclick="go('places')"><i>🗺️</i><b data-i="cPl">Safe places</b><span class="mu" data-i="cPlS">Hospital, police, railway, petrol pump</span></button>
 <button class="g cd" onclick="shareMyLoc()"><i>📍</i><b data-i="cShare">Share location</b><span class="mu" data-i="cShareS">Share my location</span></button>
 <button class="g cd" onclick="openFake()"><i>📞</i><b data-i="cFake">Fake call</b><span class="mu" data-i="cFakeS">Leave a bad situation</span></button>
@@ -182,13 +182,22 @@ nav button{border:0;background:none;font-size:11px;color:var(--mu);padding:4px 5
 <h3 style="margin-top:22px">Share a place manually</h3><p>Type an address, a landmark or coordinates (for example 26.9124,75.7873).</p>
 <input id="mlQ" placeholder="Address, landmark or latitude,longitude">
 <button class="b" onclick="showManual()">Show on map</button><button class="b a" onclick="shareManual()">Share this place</button></div>
+
+<div class="g" id="hosCard"><h3 data-i="hosH">🏥 Nearest hospital</h3><p data-i="hosP">Find hospitals near you on the map. If GPS is off or not working, type your area or landmark below instead.</p>
+<button class="b" onclick="hosFind()" data-i="hosF">Find hospitals near me</button><a class="b n" href="tel:108" style="text-decoration:none;display:inline-block" data-i="hosA">🚑 Call ambulance 108</a>
+<div class="err" id="hosE"></div>
+<input id="hosQ" placeholder="Area / landmark / coordinates (if GPS is off)"><button class="b a" onclick="hosType()" data-i="hosS">Show on map</button>
+<div id="hosBox" hidden style="margin-top:10px"><iframe id="hosGm" title="Nearest hospital map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:340px;border:0;border-radius:16px"></iframe>
+<a class="b a w" id="hosDir" target="_blank" rel="noopener" data-i="hosD">Directions</a></div></div>
+</section>
+
+<section class="v" id="v-journey"><h2 class="t" data-i="jC">Journey details</h2><button class="b a" style="margin-top:0" onclick="go('home')" data-i="back">← Home</button>
 <div class="g"><h3 data-i="jh">🚕 Journey details</h3><p>Fill before you travel. It goes into your SOS and share messages.</p>
 <input id="jD" placeholder="Destination">
 <select id="jV"><option>Cab</option><option>Auto</option><option>Bus</option><option>Metro / Train</option><option>Other</option></select>
 <input id="jN" placeholder="Vehicle number (e.g. RJ14 TA 1234)">
 <input id="jR" placeholder="Driver name"><input id="jP" type="tel" placeholder="Driver phone">
-<button class="b" onclick="saveJ()">Save</button><button class="b a" onclick="shareJ()">Share with contacts</button><button class="b r" onclick="clearJ()">Clear</button></div>
-</section>
+<button class="b" onclick="saveJ()">Save</button><button class="b a" onclick="shareJ()">Share with contacts</button><button class="b r" onclick="clearJ()">Clear</button></div></section>
 
 <section class="v" id="v-contacts"><h2 class="t" data-i="ctH">Trusted contacts</h2><div class="g"><h3 id="cH">Add a trusted contact</h3><p>Saved contacts appear on your dashboard and receive your messages when you send them.</p>
 <input id="cN" placeholder="Name"><input id="cR" placeholder="Relation (Mother, Friend…)"><input id="cP" type="tel" placeholder="Mobile number (10 digits)">
@@ -278,6 +287,14 @@ nav button{border:0;background:none;font-size:11px;color:var(--mu);padding:4px 5
 <div class="ov" id="sosOv"><div><h2 id="oT"></h2><div class="cnt" id="oC">112</div><p id="oM"></p><div id="oA"></div><button class="b a" id="oX" onclick="cancelSOS()">Cancel</button></div></div>
 <div class="ov" id="callOv" style="background:#000"><div><p id="fcS"></p><div class="av" id="fcAv" style="margin:20px auto;width:110px;height:110px;font-size:44px">👩</div><h2 id="fcN"></h2><p id="fcT"></p><div id="fcB"><button class="b n" onclick="acceptFake()">Accept</button><button class="b r" onclick="endFake()">Decline</button></div><button class="b r" id="fcE" onclick="endFake()" hidden>End call</button></div></div>
 
+<div class="ov" id="lcOv" style="z-index:70"><div><h2 data-i="lcT">Type your location</h2><p data-i="lcP" style="margin:10px 0">GPS is off or not working. Type your address, landmark or coordinates (for example 26.9124,75.7873) and share it directly.</p>
+<input id="lcQ" placeholder="Address, landmark or latitude,longitude">
+<button class="b" onclick="lcShare()" data-i="lcSh">Share this place (choose app)</button>
+<button class="b n" onclick="lcWa()" data-i="lcWa">WhatsApp trusted contacts</button>
+<button class="b a" onclick="lcMap()" data-i="lcMap">Show on map</button>
+<div id="lcM" hidden style="margin-top:10px"><iframe id="lcGm" title="Typed location" loading="lazy" style="width:100%;height:260px;border:0;border-radius:16px"></iframe></div>
+<button class="b a" onclick="lcClose()" data-i="lcX">Close</button></div></div>
+
 <div id="qtPop" onclick="qtHide()" style="display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:20px;background:rgba(5,3,22,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
 <div id="qtCard" onclick="event.stopPropagation()" style="position:relative;width:100%;max-width:440px;text-align:center;padding:42px 26px 34px;border-radius:34px;border:1.5px solid rgba(214,168,120,.6);font-family:Georgia,'Times New Roman',serif;color:#cbbcff;background:radial-gradient(1.5px 1.5px at 12% 18%,#f5d27a,transparent),radial-gradient(1px 1px at 82% 14%,#fff3c4,transparent),radial-gradient(1.5px 1.5px at 90% 46%,#f5d27a,transparent),radial-gradient(1px 1px at 8% 62%,#fff3c4,transparent),radial-gradient(1.5px 1.5px at 20% 88%,#f5d27a,transparent),radial-gradient(1px 1px at 76% 84%,#fff3c4,transparent),radial-gradient(1px 1px at 52% 6%,#fff3c4,transparent),radial-gradient(120% 90% at 50% 25%,#3a2470,#1c1245 65%,#150d36);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(124,92,255,.35),inset 0 0 60px rgba(0,0,0,.25);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.9,.3,1.2)">
 <div style="font-size:64px;line-height:1;filter:drop-shadow(0 0 14px rgba(255,214,110,.75))">✨</div>
@@ -312,6 +329,14 @@ hi:{nHome:'होम',nContacts:'संपर्क',nWalk:'वॉक',nPlaces:'
 mr:{nHome:'मुख्यपृष्ठ',nContacts:'संपर्क',nWalk:'वॉक',nPlaces:'ठिकाणे',nSafety:'सुरक्षा',nReport:'तक्रार',nRecord:'रेकॉर्ड',nProfile:'प्रोफाइल',hello:'नमस्कार',sbLang:'भाषा',sbNotif:'सूचना',sbAct:'हालचालींचा इतिहास',sbFb:'अभिप्राय',sbBk:'बॅकअप काढा',sbTheme:'थीम बदला',sbInst:'अ‍ॅप इन्स्टॉल करा',fb:'💬 अभिप्राय',lo:'लॉगआउट',hH:'मदत फक्त एका दाबावर.',hP:'लवकर मदतीसाठी SOS दाबा. आधी तुम्ही खात्री करता आणि तुम्ही पाठवा बटण दाबेपर्यंत काहीही पाठवले जात नाही.',sos:'🚨 SOS आणीबाणी',cShare:'लोकेशन शेअर करा',cShareS:'माझे लोकेशन पाठवा',cFake:'खोटा कॉल',cFakeS:'वाईट परिस्थितीतून बाहेर पडा',cSir:'मोठा सायरन',cSirS:'अलार्म सुरू करण्यासाठी दाबा',cAud:'ऑडिओ रेकॉर्ड',cAudS:'व्हॉइस नोट जतन करा',cVid:'व्हिडिओ रेकॉर्ड',cVidS:'पुरावा जतन करा',cHos:'जवळचे रुग्णालय',cHosS:'तुमच्या जवळची रुग्णालये शोधा',cPl:'सुरक्षित ठिकाणे',cPlS:'रुग्णालय, पोलीस, रेल्वे, पेट्रोल पंप',cSf:'सेफ्टी सेंटर',cSfS:'हेल्पलाइन, टिप्स, संसाधने',tc:'👥 विश्वासू संपर्क',mng:'संपर्क जोडा किंवा व्यवस्थापित करा',vh:'🎙️ व्हॉइस SOS कोड',ml:'📍 माझे लोकेशन',det:'माझे लोकेशन शोधा',shr:'माझे लोकेशन शेअर करा',jh:'🚕 प्रवासाचा तपशील',ctH:'विश्वासू संपर्क',walkH:'सेफ वॉक टायमर',safeH:'सेफ्टी सेंटर',repH:'घटनेची तक्रार करा',recH:'ऑडिओ किंवा व्हिडिओ रेकॉर्ड करा',hl:'☎️ आणीबाणी हेल्पलाइन (भारत)',start:'टायमर सुरू करा',imSafe:'मी सुरक्षित आहे',unsafe:'🚨 मला असुरक्षित वाटते',wb:'पुन्हा स्वागत',login:'लॉगिन',signup:'साइन अप',create:'खाते तयार करा',plH:'सुरक्षित ठिकाणे',pl1:'जवळची मदत',pl2:'माझी सुरक्षित ठिकाणे',find:'शोधा',kH:'🏥 रुग्णालय',kM:'💊 औषधालय',kPo:'🚓 पोलीस ठाणे',kR:'🚆 रेल्वे स्टेशन',kPe:'⛽ पेट्रोल पंप',nav:'मार्ग',call:'कॉल',ed:'बदला',del:'हटवा',sC:'संपर्क',sS:'SOS वेळा',sR:'तक्रारी',sosAsk:'SOS सुरू करायचे?',sosYes:'हो, SOS सुरू करा',sosAll:'🚨 सर्वकाही एकत्र करा',call112:'📞 आता 112 वर कॉल करा',shareOnly:'📍 फक्त माझे लोकेशन पाठवा',cancel:'रद्द करा',sosOn:'SOS सुरू आहे',safeStop:'मी सुरक्षित आहे, SOS थांबवा',callEm:'📞 112 वर कॉल करा (आणीबाणी)',hosBtn:'🏥 जवळचे रुग्णालय',pharBtn:'💊 जवळचे औषधालय',pWait:'तुमचे लोकेशन घेतले जात आहे…',pNoLoc:'लोकेशन परवानगी नाकारली किंवा उपलब्ध नाही. कृपया परवानगी द्या आणि पुन्हा प्रयत्न करा.',pNet:'जवळची ठिकाणे लोड झाली नाहीत. इंटरनेट तपासा किंवा खाली Google Maps उघडा.',pGm:'🗺️ Google Maps मध्ये सर्व पहा',pNone:'या परिघात काही सापडले नाही. परिघ वाढवून पहा.',you:'तुम्ही'},
 gu:{nHome:'હોમ',nContacts:'સંપર્ક',nWalk:'વૉક',nPlaces:'સ્થળો',nSafety:'સુરક્ષા',nReport:'રિપોર્ટ',nRecord:'રેકોર્ડ',nProfile:'પ્રોફાઇલ',hello:'નમસ્તે',sbLang:'ભાષા',sbNotif:'સૂચનાઓ',sbAct:'પ્રવૃત્તિનો ઇતિહાસ',sbFb:'પ્રતિભાવ',sbBk:'બેકઅપ કાઢો',sbTheme:'થીમ બદલો',sbInst:'એપ ઇન્સ્ટોલ કરો',fb:'💬 પ્રતિભાવ',lo:'લૉગઆઉટ',hH:'મદદ બસ એક દબાણ દૂર છે.',hP:'ઝડપી મદદ માટે SOS દબાવો. પહેલા તમે પુષ્ટિ કરો છો અને તમે મોકલો બટન દબાવો નહીં ત્યાં સુધી કંઈ મોકલાતું નથી.',sos:'🚨 SOS કટોકટી',cShare:'લોકેશન શેર કરો',cShareS:'મારું લોકેશન મોકલો',cFake:'નકલી કૉલ',cFakeS:'ખરાબ પરિસ્થિતિમાંથી નીકળો',cSir:'મોટું સાયરન',cSirS:'એલાર્મ શરૂ કરવા દબાવો',cAud:'ઓડિયો રેકોર્ડ',cAudS:'વૉઇસ નોટ સાચવો',cVid:'વિડિયો રેકોર્ડ',cVidS:'પુરાવો સાચવો',cHos:'નજીકની હોસ્પિટલ',cHosS:'તમારી નજીકની હોસ્પિટલ શોધો',cPl:'સુરક્ષિત સ્થળો',cPlS:'હોસ્પિટલ, પોલીસ, રેલવે, પેટ્રોલ પંપ',cSf:'સેફ્ટી સેન્ટર',cSfS:'હેલ્પલાઇન, ટિપ્સ, સંસાધનો',tc:'👥 વિશ્વાસુ સંપર્કો',mng:'સંપર્ક ઉમેરો અથવા મેનેજ કરો',vh:'🎙️ વૉઇસ SOS કોડ',ml:'📍 મારું લોકેશન',det:'મારું લોકેશન શોધો',shr:'મારું લોકેશન શેર કરો',jh:'🚕 મુસાફરીની વિગતો',ctH:'વિશ્વાસુ સંપર્કો',walkH:'સેફ વૉક ટાઇમર',safeH:'સેફ્ટી સેન્ટર',repH:'ઘટનાની જાણ કરો',recH:'ઓડિયો અથવા વિડિયો રેકોર્ડ કરો',hl:'☎️ કટોકટી હેલ્પલાઇન (ભારત)',start:'ટાઇમર શરૂ કરો',imSafe:'હું સુરક્ષિત છું',unsafe:'🚨 મને અસુરક્ષિત લાગે છે',wb:'ફરી સ્વાગત છે',login:'લૉગિન',signup:'સાઇન અપ',create:'ખાતું બનાવો',plH:'સુરક્ષિત સ્થળો',pl1:'નજીકની મદદ',pl2:'મારા સુરક્ષિત સ્થળો',find:'શોધો',kH:'🏥 હોસ્પિટલ',kM:'💊 દવાની દુકાન',kPo:'🚓 પોલીસ સ્ટેશન',kR:'🚆 રેલવે સ્ટેશન',kPe:'⛽ પેટ્રોલ પંપ',nav:'રસ્તો',call:'કૉલ',ed:'ફેરફાર',del:'કાઢી નાખો',sC:'સંપર્ક',sS:'SOS વખત',sR:'રિપોર્ટ',sosAsk:'SOS ચાલુ કરવું?',sosYes:'હા, SOS ચાલુ કરો',sosAll:'🚨 બધું એકસાથે કરો',call112:'📞 હમણાં 112 પર કૉલ કરો',shareOnly:'📍 ફક્ત મારું લોકેશન મોકલો',cancel:'રદ કરો',sosOn:'SOS ચાલુ છે',safeStop:'હું સુરક્ષિત છું, SOS બંધ કરો',callEm:'📞 112 પર કૉલ કરો (કટોકટી)',hosBtn:'🏥 નજીકની હોસ્પિટલ',pharBtn:'💊 નજીકની દવાની દુકાન',pWait:'તમારું લોકેશન લેવાઈ રહ્યું છે…',pNoLoc:'લોકેશનની પરવાનગી મળી નથી અથવા ઉપલબ્ધ નથી. કૃપા કરીને પરવાનગી આપી ફરી પ્રયાસ કરો.',pNet:'નજીકની જગ્યાઓ લોડ થઈ નથી. ઇન્ટરનેટ તપાસો અથવા નીચે Google Maps ખોલો.',pGm:'🗺️ Google Mapsમાં બધું જુઓ',pNone:'આ વિસ્તારમાં કંઈ મળ્યું નથી. વિસ્તાર વધારીને જુઓ.',you:'તમે'}
 };
+/* new: journey page, nearest hospital card, type-your-location box */
+const NEWL={
+en:{jC:'Journey details',jCS:'Share your trip with contacts',back:'← Home',hosH:'🏥 Nearest hospital',hosP:'Find hospitals near you on the map. If GPS is off or not working, type your area or landmark below instead.',hosF:'Find hospitals near me',hosS:'Show on map',hosD:'Directions',hosA:'🚑 Call ambulance 108',lcT:'Type your location',lcP:'GPS is off or not working. Type your address, landmark or coordinates (for example 26.9124,75.7873) and share it directly.',lcSh:'Share this place (choose app)',lcWa:'WhatsApp trusted contacts',lcMap:'Show on map',lcX:'Close',lcB:'📍 Type my location & share'},
+hi:{jC:'यात्रा की जानकारी',jCS:'अपनी यात्रा संपर्कों से साझा करें',back:'← होम',hosH:'🏥 नज़दीकी अस्पताल',hosP:'मैप पर अपने पास के अस्पताल खोजें। GPS बंद हो या ठीक से काम न करे तो नीचे अपना इलाका या लैंडमार्क लिखें।',hosF:'मेरे पास के अस्पताल खोजें',hosS:'मैप पर दिखाएँ',hosD:'रास्ता',hosA:'🚑 एम्बुलेंस 108 पर कॉल करें',lcT:'अपनी लोकेशन लिखें',lcP:'GPS बंद है या काम नहीं कर रहा। अपना पता, लैंडमार्क या निर्देशांक (जैसे 26.9124,75.7873) लिखकर सीधे शेयर करें।',lcSh:'यह जगह शेयर करें (ऐप चुनें)',lcWa:'भरोसेमंद संपर्कों को WhatsApp',lcMap:'मैप पर दिखाएँ',lcX:'बंद करें',lcB:'📍 अपनी लोकेशन लिखकर शेयर करें'},
+mr:{jC:'प्रवासाचा तपशील',jCS:'तुमचा प्रवास संपर्कांना शेअर करा',back:'← मुख्यपृष्ठ',hosH:'🏥 जवळचे रुग्णालय',hosP:'नकाशावर तुमच्या जवळची रुग्णालये शोधा. GPS बंद असेल किंवा नीट चालत नसेल तर खाली तुमचा परिसर किंवा खूण लिहा.',hosF:'माझ्या जवळची रुग्णालये शोधा',hosS:'नकाशावर दाखवा',hosD:'मार्ग',hosA:'🚑 रुग्णवाहिका 108 ला कॉल करा',lcT:'तुमचे लोकेशन लिहा',lcP:'GPS बंद आहे किंवा चालत नाही. तुमचा पत्ता, खूण किंवा निर्देशांक (उदा. 26.9124,75.7873) लिहून थेट शेअर करा.',lcSh:'हे ठिकाण शेअर करा (अ‍ॅप निवडा)',lcWa:'विश्वासू संपर्कांना WhatsApp',lcMap:'नकाशावर दाखवा',lcX:'बंद करा',lcB:'📍 माझे लोकेशन लिहून शेअर करा'},
+gu:{jC:'મુસાફરીની વિગતો',jCS:'તમારી મુસાફરી સંપર્કો સાથે શેર કરો',back:'← હોમ',hosH:'🏥 નજીકની હોસ્પિટલ',hosP:'નકશા પર તમારી નજીકની હોસ્પિટલ શોધો. GPS બંધ હોય અથવા બરાબર ચાલતું ન હોય તો નીચે તમારો વિસ્તાર કે નિશાની લખો.',hosF:'મારી નજીકની હોસ્પિટલ શોધો',hosS:'નકશા પર બતાવો',hosD:'રસ્તો',hosA:'🚑 એમ્બ્યુલન્સ 108 પર કૉલ કરો',lcT:'તમારું લોકેશન લખો',lcP:'GPS બંધ છે અથવા કામ કરતું નથી. તમારું સરનામું, નિશાની અથવા કોઓર્ડિનેટ્સ (જેમ કે 26.9124,75.7873) લખીને સીધું શેર કરો.',lcSh:'આ જગ્યા શેર કરો (એપ પસંદ કરો)',lcWa:'વિશ્વાસુ સંપર્કોને WhatsApp',lcMap:'નકશા પર બતાવો',lcX:'બંધ કરો',lcB:'📍 મારું લોકેશન લખીને શેર કરો'}
+};
+for(const k in NEWL)Object.assign(L[k],NEWL[k]);
 let lang=LS.get('sk_lang','en');if(!L[lang])lang='en';
 const T=k=>(L[lang]&&L[lang][k])||L.en[k]||k;
 function applyLang(){document.documentElement.lang=lang;$$('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));$$('.lg').forEach(s=>s.value=lang)}
@@ -421,8 +446,8 @@ async function shareLink(text,url){
   if(navigator.share){try{await navigator.share(url?{title:'My location',text,url}:{title:'My location',text});act('Opened the share menu');return}catch(e){if(e.name==='AbortError')return}}
   const all=(text+' '+(url||'')).trim();
   try{await navigator.clipboard.writeText(all);toast('Copied. Paste it in any app.')}catch(e){open('https://wa.me/?text='+encodeURIComponent(all),'_blank')}}
-async function shareMyLoc(){if(!confirm('Share your current location? Your browser may ask for permission, then you choose the app to share with.'))return;await detectLoc();if(detLink)shareLink('I am sharing my location.',detLink)}
-async function shareContacts(){if(!D.contacts.length)return toast('Add a trusted contact first.');if(!confirm('Open WhatsApp with your current location for '+D.contacts.length+' trusted contact(s)? You still tap Send in each chat.'))return;await detectLoc();if(!detLink)return toast('Could not get your location.');sendAll('I am sharing my location: '+detLink)}
+async function shareMyLoc(){if(!confirm('Share your current location? Your browser may ask for permission, then you choose the app to share with.'))return;await detectLoc();if(detLink)shareLink('I am sharing my location.',detLink);else typeLoc()}
+async function shareContacts(){if(!D.contacts.length)return toast('Add a trusted contact first.');if(!confirm('Open WhatsApp with your current location for '+D.contacts.length+' trusted contact(s)? You still tap Send in each chat.'))return;await detectLoc();if(!detLink)return typeLoc();sendAll('I am sharing my location: '+detLink)}
 function copyLoc(){if(!curLink)return toast('Detect or search a location first.');navigator.clipboard.writeText(curLink).then(()=>toast('Google Maps link copied.')).catch(()=>toast(curLink))}
 function manualInfo(){const q=$('#mlQ').value.trim();if(!q){toast('Type an address, landmark or coordinates first.');return null}return{q,link:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}}
 function showManual(){const m=manualInfo();if(!m)return;gmQ=m.q;gmZ=16;curLink=m.link;drawMap()}
@@ -432,6 +457,23 @@ const readJ=()=>({d:$('#jD').value.trim(),v:$('#jV').value,n:$('#jN').value.trim
 function saveJ(){D.journey=readJ();act('Saved journey details');save();toast('Journey details saved.')}
 function clearJ(){D.journey={};save();fillJ();toast('Cleared.')}
 async function shareJ(){if(!D.contacts.length)return toast('Add a trusted contact first.');if(!confirm('Open WhatsApp with your journey details for your trusted contacts? You still tap Send in each chat.'))return;D.journey=readJ();save();let p=lastPos;if(!p)try{p=await getPos()}catch(e){}sendAll('I am starting a journey.'+jt()+(p?'\nMy location: '+ml(p):''))}
+
+/* nearest hospital card (Home, bottom): GPS first, typed area if GPS is off */
+function hosDraw(q){$('#hosBox').hidden=false;$('#hosGm').src='https://maps.google.com/maps?q='+encodeURIComponent('hospital near '+q)+'&z=14&output=embed';$('#hosDir').href='https://www.google.com/maps/search/'+encodeURIComponent('hospital near '+q)}
+async function hosFind(){const e=$('#hosE');e.textContent=T('pWait');
+  try{const p=await getPos();e.textContent='';hosDraw(p.lat+','+p.lon)}
+  catch(x){e.textContent=locMsg(x);const q=$('#hosQ').value.trim();if(q)hosDraw(q);else $('#hosQ').focus()}}
+function hosType(){const q=$('#hosQ').value.trim();if(!q)return toast('Type your area or landmark first.');$('#hosE').textContent='';hosDraw(q);act('Searched hospital near '+q)}
+
+/* GPS off or not working? Type your location and share it */
+let lcPre='';
+const lcData=()=>{const q=$('#lcQ').value.trim();if(!q){toast('Type your address, landmark or coordinates first.');return null}
+  return{q,link:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),msg:(lcPre?lcPre+' My location: ':'I am at: ')+q+jt()}};
+function typeLoc(pre){lcPre=typeof pre==='string'?pre:'';$('#lcQ').value=$('#mlQ').value;$('#lcM').hidden=true;$('#lcOv').classList.add('on')}
+function lcClose(){$('#lcOv').classList.remove('on')}
+function lcShare(){const d=lcData();if(d){act('Shared a typed location');shareLink(d.msg,d.link)}}
+function lcWa(){const d=lcData();if(!d)return;if(!D.contacts.length)return toast('Add a trusted contact first.');act('Sent a typed location to contacts');sendAll(d.msg+' '+d.link)}
+function lcMap(){const d=lcData();if(!d)return;$('#lcM').hidden=false;$('#lcGm').src='https://maps.google.com/maps?q='+encodeURIComponent(d.q)+'&z=16&output=embed'}
 
 /* safe places: same Google map system as My location */
 let pCat='hospital',pQ='',pZ=14,pDir=null;
@@ -500,6 +542,7 @@ async function fireSOS(all){
   const b=$('#oA');b.textContent='';
   $('#oM').textContent=all?'Siren is on and SOS is active. Your phone dialer is opening for 112: press the green call button. Come back here and tap a send button. No alert has been sent yet, and this app cannot confirm delivery.':'SOS is active on this device. No alert has been sent yet, and this app cannot confirm delivery. Call 112, or tap a button to send your message.';
   b.append(el('a',T('callEm'),{className:'b r w',href:'tel:112'}));
+  if(!p){const x=el('button',T('lcB'),{className:'b r'});x.onclick=()=>typeLoc('EMERGENCY! I need help.');b.append(x)}
   const sh=el('button','📍 Share location (choose app)',{className:'b a'});sh.onclick=()=>shareLink(m,'');b.append(sh,...nearBtns(),sirBtn());
   if(D.contacts.length>1){const a=el('button','WhatsApp ALL contacts ('+D.contacts.length+')',{className:'b n'});a.onclick=()=>sendAll(m);b.append(a)}
   D.contacts.forEach(c=>b.append(el('a','WhatsApp: '+c.name,{className:'b n w',href:'https://wa.me/'+pf(c.phone)+'?text='+encodeURIComponent(m),target:'_blank'}),el('a','SMS: '+c.name,{className:'b a w',href:'sms:'+c.phone+'?body='+encodeURIComponent(m)})));
@@ -632,7 +675,7 @@ function qtShow(){  const p=$('#qtPop'),c=$('#qtCard');p.style.display='flex';c.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.opacity='1';c.style.transform='scale(1) translateY(0)'}));
   navigator.vibrate&&navigator.vibrate(30)}
 function qtHide(){$('#qtPop').style.display='none'}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){qtHide();sb(0)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){qtHide();sb(0);lcClose()}});
 
 /* start */
 initLang();applyTheme();
