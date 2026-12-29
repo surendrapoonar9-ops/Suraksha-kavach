@@ -1126,3 +1126,22 @@ video#pv{object-fit:contain}
   };
 })();
 </script>
+<script>
+(function(){
+  const previousAppend=document.head.append.bind(document.head);
+
+  document.head.append=function(...nodes){
+    nodes.forEach(node=>{
+      if(node.tagName==='SCRIPT'&&/leaflet/.test(node.src)){
+        const next=node.onload;
+        node.onload=function(){
+          ['map','tileLayer','layerGroup','circle','polyline','circleMarker']
+            .forEach(name=>L[name]=window.L[name]);
+          if(next) next();
+        };
+      }
+      previousAppend(node);
+    });
+  };
+})();
+</script>
