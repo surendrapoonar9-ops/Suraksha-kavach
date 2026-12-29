@@ -895,3 +895,199 @@ video#pv{object-fit:contain}
   };
 })();
 </script>
+<style>
+#amap{height:420px;margin-top:12px;border-radius:16px;position:relative;z-index:0;isolation:isolate;background:#ddd}
+#amap .leaflet-popup-content{color:#111}
+#acats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#acats button{border:2px solid var(--bd);background:var(--gl);border-radius:99px;padding:7px 12px}
+#acats button.on{background:#7c5cff;color:#fff}
+</style>
+
+<script>
+(function(){
+  const TYPES={
+    hospital:{name:'🏥 Hospital',color:'#e6194b'},
+    police:{name:'🚓 Police',color:'#1565ff'},
+    pharmacy:{name:'💊 Pharmacy',color:'#0a9d58'},
+    railway:{name:'🚆 Railway',color:'#8e24aa'},
+    petrol:{name:'⛽ Petrol',color:'#f57c00'}
+  };
+  let map=null,layer=null,pos=null,data=[],cat='all',loading=null,req=0;
+
+  const view=document.getElementById('v-places');
+  const oldCard=view.querySelector('.g');
+  [...oldCard.children].forEach(c=>{if(c.id!=='pBox') c.style.display='none';});
+
+  const card=document.createElement('div');
+  card.className='g';
+  card.innerHTML=
+    '<h3>Nearby help</h3><div id="acats"></div>'+
+    '<label>Range</label><select id="arange"><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="3000">3 km</option><option value="5000">5 km</option></select>'+
+    '<button class="b n w" id="aloc">📍 Use my current location</button>'+
+    '<input id="aq" placeholder="GPS na chale to area likho (e.g. Malviya Nagar, Jaipur)">'+
+    '<button class="b a" id="afind">Search area</button>'+
+    '<p id="amsg" style="margin-top:8px">Location button dabao, ya map par apni jagah tap karo.</p>'+
+    '<div id="amap"></div><div id="alist"></div>';
+  view.insertBefore(card,oldCard);
+
+  const $id=id=>document.getElementById(id);
+  const say=t=>$id('amsg').textContent=t;
+
+  const cats=$id('acats');
+  [['all','🌐 All'],...Object.entries(TYPES).map(([k,v])=>[k,v.name])].forEach(([k,n])=>{
+    const b=document.createElement('button');
+    b.textContent=n;
+    b.dataset.k=k;
+    if(TYPES[k]) b.style.borderColor=TYPES[k].color;
+    b.onclick=()=>setCat(k);
+    cats.append(b);
+  });
+  function setCat(k){
+    cat=k;
+    cats.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    draw();
+  }
+
+  function loadMap(){
+    if(loading) return loading;
+    loading=new Promise((ok,no)=>{
+      const css=document.createElement('link');
+      css.rel='stylesheet';
+      css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+      document.head.append(css);
+      const js=document.createElement('script');
+      js.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      js.onload=ok;
+      js.onerror=()=>{loading=null;js.remove();no();};
+      document.head.append(js);
+    }).then(()=>{
+      map=L.map('amap').setView([26.9124,75.7873],12);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+      layer=L.layerGroup().addTo(map);
+      map.on('click',e=>setPos(e.latlng.lat,e.latlng.lng));
+    });
+    return loading;
+  }
+
+  function typeOf(t){
+    if(t.amenity==='hospital') return 'hospital';
+    if(t.amenity==='police') return 'police';
+    if(t.amenity==='pharmacy') return 'pharmacy';
+    if(t.amenity==='fuel') return 'petrol';
+    if(t.railway==='station') return 'railway';
+  }
+
+  async function fetchPlaces(){
+    const id=++req;
+    const r=$id('arange').value;
+    const around='(around:'+r+','+pos.lat+','+pos.lon+')';
+    const q='[out:json][timeout:25];(nwr'+around+'["amenity"~"^(hospital|police|pharmacy|fuel)$"];nwr'+around+'["railway"="station"];);out center 500;';
+    data=[];
+    draw();
+    say('Places dhoondh rahe hain…');
+    const servers=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+    for(const url of servers){
+      try{
+        const stop=new AbortController();
+        const timer=setTimeout(()=>stop.abort(),25000);
+        const res=await fetch(url,{method:'POST',body:new URLSearchParams({data:q}),signal:stop.signal});
+        const json=await res.json();
+        clearTimeout(timer);
+        if(id!==req) return;
+        data=json.elements.map(e=>{
+          const lat=e.lat??e.center.lat, lon=e.lon??e.center.lon;
+          const type=typeOf(e.tags);
+          return{lat,lon,type,name:e.tags.name||TYPES[type].name,km:hav(pos.lat,pos.lon,lat,lon)};
+        }).sort((a,b)=>a.km-b.km);
+        draw();
+        return;
+      }catch(e){}
+    }
+    if(id===req) say('Places load nahi hue. Internet check karke dobara try karo.');
+  }
+
+  function draw(){
+    if(!map||!pos) return;
+    layer.clearLayers();
+    const list=$id('alist');
+    list.textContent='';
+    const range=+$id('arange').value;
+    const circle=L.circle([pos.lat,pos.lon],{radius:range,color:'#555',weight:1,fillOpacity:.04}).addTo(layer);
+    const shown=data.filter(p=>cat==='all'||p.type===cat);
+    shown.forEach(p=>{
+      const color=TYPES[p.type].color;
+      const link='https://www.google.com/maps/dir/?api=1&origin='+pos.lat+','+pos.lon+'&destination='+p.lat+','+p.lon;
+      L.polyline([[pos.lat,pos.lon],[p.lat,p.lon]],{color:color,weight:2,opacity:.7}).addTo(layer);
+      const box=document.createElement('div');
+      const title=document.createElement('b');
+      title.textContent=p.name;
+      const a=document.createElement('a');
+      a.href=link;
+      a.target='_blank';
+      a.textContent='Directions';
+      box.append(title,document.createElement('br'),p.km.toFixed(2)+' km ',a);
+      L.circleMarker([p.lat,p.lon],{radius:8,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).bindPopup(box).addTo(layer);
+      const go=document.createElement('a');
+      go.href=link;
+      go.target='_blank';
+      go.textContent='Route';
+      const row=item(p.name,TYPES[p.type].name+' · '+p.km.toFixed(2)+' km',go);
+      row.style.borderLeft='5px solid '+color;
+      list.append(row);
+    });
+    L.circleMarker([pos.lat,pos.lon],{radius:10,color:'#fff',weight:3,fillColor:'#000',fillOpacity:1}).bindPopup('Aap yahan ho').addTo(layer);
+    map.fitBounds(circle.getBounds());
+    say(shown.length+' jagah mili, '+(range/1000)+' km ke andar.');
+  }
+
+  async function setPos(lat,lon){
+    pos={lat,lon};
+    lastPos=pos;
+    try{await loadMap();}catch(e){return say('Map load nahi hua. Internet check karo.');}
+    fetchPlaces();
+  }
+
+  function gps(high){
+    return new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:high,timeout:20000,maximumAge:120000}));
+  }
+
+  $id('aloc').onclick=async function(){
+    if(!window.isSecureContext) return say('Site https link se kholo. File se kholne par location nahi milti.');
+    if(!navigator.geolocation) return say('Is browser me location support nahi hai.');
+    say('Location le rahe hain…');
+    try{
+      let p;
+      try{p=await gps(false);}
+      catch(e){if(e.code===1) throw e; p=await gps(true);}
+      setPos(p.coords.latitude,p.coords.longitude);
+    }catch(e){
+      const why=e.code===1?'Permission blocked':e.code===2?'GPS signal nahi mila':'Time out';
+      const app=/; wv\)|Instagram|FBAN|Snapchat/i.test(navigator.userAgent)?' Link Chrome me kholo.':'';
+      say(why+' (error '+e.code+').'+app+' Tab tak area likho ya map par tap karo.');
+    }
+  };
+
+  $id('afind').onclick=async function(){
+    const q=$id('aq').value.trim();
+    if(!q) return say('Pehle area ka naam likho.');
+    say('Area dhoondh rahe hain…');
+    try{
+      const res=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));
+      const j=await res.json();
+      if(!j[0]) return say('Area nahi mila. City ke saath likho.');
+      setPos(+j[0].lat,+j[0].lon);
+    }catch(e){say('Search nahi hua. Internet check karo.');}
+  };
+
+  $id('arange').onchange=()=>{if(pos) fetchPlaces();};
+
+  window.findPlaces=async function(){
+    try{await loadMap();}catch(e){return say('Map load nahi hua. Internet check karo.');}
+    setTimeout(()=>{map.invalidateSize();draw();},100);
+  };
+  window.quick=function(c){go('places');setCat(c);};
+
+  setCat('all');
+  if(view.classList.contains('on')) window.findPlaces();
+})();
+</script>
