@@ -683,3 +683,52 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator
 const s0=localStorage.getItem('sk_sess')||sessionStorage.getItem('sk_sess');
 if(s0&&LS.get('sk_users',[]).some(u=>u.email===s0))enter(s0,!!localStorage.getItem('sk_sess'),1);else{$('#auth').hidden=false;authMode('in')}
 </script></body></html>
+<style>
+/* Niche wale bar se Places, Record, Profile hataye */
+nav button[data-v="places"],
+nav button[data-v="record"],
+nav button[data-v="me"]{display:none}
+
+/* SOS screen se Nearest hospital aur pharmacy hataye */
+#oA a[href*="/maps/search/hospital"],
+#oA a[href*="/maps/search/pharmacy"]{display:none!important}
+
+/* Contact ka 3 dots menu */
+#cl .it{flex-wrap:wrap}
+#cl .it .dots{font-size:24px;line-height:1;padding:8px 14px}
+#cl .dm{width:100%}
+#cl .dm a,#cl .dm button{display:block;width:100%;text-align:left;margin-top:6px;padding:11px 14px;font-size:14px}
+</style>
+
+<script>
+(function(){
+  /* Menu me Profile ko Home ke upar rakha */
+  const menu=document.querySelector('.sbn');
+  const profile=menu.querySelector('button[data-v="me"]');
+  if(profile) menu.prepend(profile);
+
+  /* Call, SMS, WhatsApp, Edit, Delete ko 3 dots ke andar dala */
+  const list=document.getElementById('cl');
+  function addDots(){
+    list.querySelectorAll('.it').forEach(item=>{
+      if(item.dataset.dots) return;
+      item.dataset.dots='1';
+      const box=item.lastElementChild;
+      const options=box.querySelectorAll('a,button');
+      const dm=document.createElement('div');
+      dm.className='dm';
+      dm.hidden=true;
+      dm.append(...options);
+      const dots=document.createElement('button');
+      dots.className='dots';
+      dots.textContent='⋮';
+      dots.setAttribute('aria-label','Options');
+      dots.onclick=()=>{dm.hidden=!dm.hidden};
+      box.replaceChildren(dots);
+      item.append(dm);
+    });
+  }
+  new MutationObserver(addDots).observe(list,{childList:true});
+  addDots();
+})();
+</script>
