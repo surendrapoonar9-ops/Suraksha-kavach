@@ -831,3 +831,67 @@ video#pv{object-fit:contain}
   window.endFake=function(){stopTune();oldEnd();};
 })();
 </script>
+<script>
+(function(){
+  const tabs=document.getElementById('pcat');
+  const old=document.querySelector('#pcat + button');
+  if(old) old.remove();
+
+  const btn=document.createElement('button');
+  btn.className='b n w';
+  btn.textContent='📍 Use my current location';
+
+  const open=document.createElement('a');
+  open.className='b a w';
+  open.textContent='🗺️ Open nearby places in Google Maps';
+  open.target='_blank';
+  const setLink=()=>open.href='https://www.google.com/maps/search/'+encodeURIComponent(QW[pCat]+' near me');
+  open.onclick=setLink;
+  setLink();
+
+  tabs.after(btn,open);
+
+  function locate(){
+    return new Promise((ok,no)=>{
+      if(!navigator.geolocation) return no({code:-1});
+      let done=false, id=null;
+      const finish=(fn,v)=>{
+        if(done) return;
+        done=true;
+        clearTimeout(timer);
+        if(id!==null) navigator.geolocation.clearWatch(id);
+        fn(v);
+      };
+      const timer=setTimeout(()=>finish(no,{code:3}),30000);
+      id=navigator.geolocation.watchPosition(
+        p=>finish(ok,{lat:p.coords.latitude,lon:p.coords.longitude}),
+        e=>{if(e.code===1) finish(no,e);},
+        {enableHighAccuracy:false,maximumAge:60000,timeout:30000}
+      );
+    });
+  }
+
+  btn.onclick=async function(){
+    const msg=document.getElementById('pE');
+    msg.textContent='Getting your location… (30 seconds tak)';
+    btn.disabled=true;
+    try{
+      const p=await locate();
+      lastPos=p;
+      document.getElementById('pA').value='';
+      pQ=QW[pCat]+' near '+p.lat+','+p.lon;
+      pDir=null;
+      pZ=15;
+      pDraw();
+      msg.textContent='Your location: '+p.lat.toFixed(5)+', '+p.lon.toFixed(5);
+      document.getElementById('pBox').scrollIntoView({behavior:'smooth'});
+    }catch(e){
+      msg.textContent=
+        e.code===1?'Location permission blocked hai. Niche diye steps se Allow karo.':
+        e.code===3?'Location time out. GPS on karo aur dobara try karo.':
+        'Location nahi mil rahi. GPS aur internet check karo.';
+    }
+    btn.disabled=false;
+  };
+})();
+</script>
