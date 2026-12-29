@@ -1091,3 +1091,38 @@ video#pv{object-fit:contain}
   if(view.classList.contains('on')) window.findPlaces();
 })();
 </script>
+<script>
+(function(){
+  const sources=[
+    'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+    'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'
+  ];
+  const realAppend=document.head.append.bind(document.head);
+
+  function tryLoad(i){
+    return new Promise((ok,no)=>{
+      if(window.L) return ok();
+      if(i>=sources.length) return no();
+      const s=document.createElement('script');
+      s.src=sources[i];
+      s.onload=ok;
+      s.onerror=()=>{s.remove();tryLoad(i+1).then(ok,no);};
+      realAppend(s);
+    });
+  }
+
+  document.head.append=function(...nodes){
+    nodes.forEach(node=>{
+      if(node.tagName==='SCRIPT'&&/leaflet/.test(node.src)){
+        tryLoad(0).then(()=>node.onload(),()=>node.onerror());
+        return;
+      }
+      if(node.tagName==='LINK'&&/leaflet/.test(node.href)){
+        node.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+      }
+      realAppend(node);
+    });
+  };
+})();
+</script>
