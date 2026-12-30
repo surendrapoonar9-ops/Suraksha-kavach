@@ -127,6 +127,101 @@ app.post("/api/login", async (req, res) => {
     }
 });
 
+// ===== OTP password reset =====
+const crypto = require("crypto");
+const auth = require("./authMiddleware");
+
+const Otp = mongoose.model("Otp", new mongoose.Schema({
+    email: { type: String, unique: true },
+    hash: String,
+    tries: Number,
+    createdAt: { type: Date, expires: 600 } // 10 minute baad delete
+}));
+
+async function sendOtp(channel, user, code) {
+    const text = `Suraksha Kavach OTP: ${code}. 10 minute tak valid. Kisi ko na batayein.`;
+    const r = channel === "sms"
+        ? await fetch("https://www.fast2sms.com/dev/bulkV2", {
+            method: "POST",
+            headers: { authorization: process.env.FAST2SMS_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ route: "otp", variables_values: code, numbers: String(user.phone).replace(/\D/g, "").slice(-10) })
+        })
+        : await fetch("https://api.brevo.com/v3/smtp/email", {
+            method: "POST",
+            headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({
+                sender: { name: "Suraksha Kavach", email: process.env.SENDER_EMAIL },
+                to: [{ email: user.email }],
+                subject: "Password reset OTP",
+                textContent: text
+            })
+        });
+    if (!r.ok) throw new Error(`${channel} send failed: ${r.status} ${await r.text()}`);
+}
+
+app.post("/api/forgot", async (req, res) => {
+    try {
+        const email = String(req.body.email || "").toLowerCase().trim();
+        const channel = req.body.channel === "sms" ? "sms" : "email";
+        const ready = channel === "sms" ? process.env.FAST2SMS_KEY : process.env.BREVO_API_KEY && process.env.SENDER_EMAIL;
+        if (!ready) return res.status(503).json({ message: `${channel.toUpperCase()} OTP abhi chalu nahi hai` });
+
+        const done = { message: "Account hai to OTP bhej diya gaya hai" };
+        const user = await User.findOne({ email });
+        if (!user) return res.json(done);
+
+        const old = await Otp.findOne({ email });
+        if (old && Date.now() - old.createdAt < 60000) {
+            return res.status(429).json({ message: "1 minute baad dobara OTP mangayein" });
+        }
+
+        const code = String(crypto.randomInt(100000, 1000000));
+        await sendOtp(channel, user, code);
+        await Otp.findOneAndUpdate({ email }, { hash: await bcrypt.hash(code, 10), tries: 0, createdAt: new Date() }, { upsert: true });
+        res.json(done);
+    } catch (error) {
+        console.log("OTP Error:", error.message);
+        res.status(500).json({ message: "OTP nahi bheja ja saka" });
+    }
+});
+
+app.post("/api/reset", async (req, res) => {
+    try {
+        const email = String(req.body.email || "").toLowerCase().trim();
+        const password = String(req.body.password || "");
+        if (password.length < 8) return res.status(400).json({ message: "Password kam se kam 8 characters ka ho" });
+
+        const otp = await Otp.findOneAndUpdate({ email, tries: { $lt: 5 }, createdAt: { $gt: new Date(Date.now() - 600000) } }, { $inc: { tries: 1 } });
+        if (!otp || !(await bcrypt.compare(String(req.body.otp || ""), otp.hash))) {
+            return res.status(400).json({ message: "OTP galat hai ya expire ho gaya" });
+        }
+
+        await User.updateOne({ email }, { password: await bcrypt.hash(password, 12) });
+        await Otp.deleteOne({ email });
+        res.json({ message: "Password badal gaya" });
+    } catch (error) {
+        console.log("Reset Error:", error.message);
+        res.status(500).json({ message: "Password reset failed" });
+    }
+});
+
+app.post("/api/change-password", auth, async (req, res) => {
+    try {
+        const { oldPassword, password } = req.body;
+        const user = await User.findById(req.userId);
+        if (!user || !(await bcrypt.compare(String(oldPassword || ""), user.password))) {
+            return res.status(400).json({ message: "Current password galat hai" });
+        }
+        if (String(password || "").length < 8) return res.status(400).json({ message: "Password kam se kam 8 characters ka ho" });
+        user.password = await bcrypt.hash(password, 12);
+        await user.save();
+        res.json({ message: "Password badal gaya" });
+    } catch (error) {
+        console.log("Change Password Error:", error.message);
+        res.status(500).json({ message: "Password change failed" });
+    }
+});
+
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {

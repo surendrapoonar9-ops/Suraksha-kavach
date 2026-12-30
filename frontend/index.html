@@ -1145,3 +1145,130 @@ video#pv{object-fit:contain}
   };
 })();
 </script>
+<script>
+/* ===== Server login, OTP reset, contacts sync ===== */
+(function(){
+  const API='https://suraksha-kavach-7yh3.onrender.com/api';
+  const token=()=>localStorage.getItem('sk_token')||'';
+  async function call(path,method,body){
+    const r=await fetch(API+path,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:body?JSON.stringify(body):undefined});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) throw Object.assign(new Error(j.message||'Server error'),{status:r.status});
+    return j;
+  }
+  const msg=e=>e.status?e.message:'Server se connect nahi hua. Internet check karo, 1 minute baad try karo.';
+  const users=()=>LS.get('sk_users',[]);
+  async function remember(email,pw,name,phone){
+    const all=users(),old=all.find(u=>u.email===email),s=salt();
+    const u={email,name:name||(old&&old.name)||email,phone:phone||(old&&old.phone)||'',salt:s,hash:await hp(pw,s)};
+    LS.set('sk_users',all.filter(x=>x.email!==email).concat(u));
+    if(!LS.get('skd_'+email,null)) LS.set('skd_'+email,blank(u.name,u.phone));
+  }
+
+  /* contacts: server aur phone ko same rakhna */
+  let last=null,timer=null;
+  const write=LS.set;
+  LS.set=(k,v)=>{
+    write(k,v);
+    if(me&&k==='skd_'+me&&last!==null&&JSON.stringify(v.contacts)!==last){clearTimeout(timer);timer=setTimeout(push,600);}
+  };
+  async function push(){
+    localStorage.setItem('sk_dirty_'+me,'1');
+    const now=JSON.stringify(D.contacts);
+    try{await call('/contacts','PUT',{contacts:D.contacts});last=now;localStorage.removeItem('sk_dirty_'+me);}
+    catch(e){toast(e.status===401?'Contacts sync ke liye logout karke dobara login karo.':'Contacts server par save nahi hue: '+msg(e));}
+  }
+  async function pull(){
+    if(!me||!token()) return;
+    last=null;
+    try{
+      const list=(await call('/contacts','GET')).contacts;
+      const dirty=localStorage.getItem('sk_dirty_'+me);
+      if(dirty||(!list.length&&D.contacts.length&&!localStorage.getItem('sk_synced_'+me))){await push();}
+      else{D.contacts=list.map(c=>({name:c.name,rel:c.rel,phone:c.phone,alert:c.alert}));last=JSON.stringify(D.contacts);save();rContacts();rSt();}
+      localStorage.setItem('sk_synced_'+me,'1');
+    }catch(e){last=JSON.stringify(D.contacts);}
+  }
+
+  window.logIn=async function(){
+    const email=$('#lE').value.trim().toLowerCase(),pw=$('#lP').value,er=$('#lErr');
+    if(!email||!pw) return er.textContent='Email aur password daalo.';
+    er.textContent='Login ho raha hai… (pehli baar 1 minute lag sakta hai)';
+    const local=users().find(u=>u.email===email);
+    const localOk=local&&await hp(pw,local.salt)===local.hash;
+    let res;
+    try{
+      try{res=await call('/login','POST',{email,password:pw});}
+      catch(e){
+        if(e.status!==401||!localOk) throw e;
+        if(pw.length<8) return er.textContent='Password 8 characters se chhota hai. Change Password nahi ho sakta to dobara Register karo.';
+        await call('/signup','POST',{name:local.name,email,phone:local.phone,password:pw}).catch(x=>{throw x.status===409?e:x;});
+        res=await call('/login','POST',{email,password:pw});
+      }
+    }catch(e){
+      if(!e.status&&localOk){er.textContent='';localStorage.removeItem('sk_token');return enter(email,$('#lK').checked);}
+      return er.textContent=msg(e);
+    }
+    localStorage.setItem('sk_token',res.token);
+    await remember(email,pw,res.user.name,res.user.phone);
+    er.textContent='';
+    enter(email,$('#lK').checked);
+    pull();
+  };
+
+  window.signUp=async function(){
+    const n=$('#sN').value.trim(),email=$('#sE').value.trim().toLowerCase(),phone=$('#sM').value.replace(/\D/g,''),a=$('#sA').value,er=$('#sErr');
+    if(!n) return er.textContent='Enter your full name.';
+    if(!/^\S+@\S+\.\S+$/.test(email)) return er.textContent='Enter a valid email address.';
+    if(phone.length<10) return er.textContent='Enter a 10 digit mobile number.';
+    if(a.length<8) return er.textContent='Password must be at least 8 characters.';
+    if(a!==$('#sB').value) return er.textContent='Passwords do not match.';
+    er.textContent='Account ban raha hai…';
+    try{
+      await call('/signup','POST',{name:n,email,phone,password:a});
+      const res=await call('/login','POST',{email,password:a});
+      localStorage.setItem('sk_token',res.token);
+    }catch(e){return er.textContent=msg(e);}
+    await remember(email,a,n,phone);
+    er.textContent='';
+    enter(email,true,0,1);
+    pull();
+  };
+
+  $('#fFg').innerHTML=
+    '<h2>Forgot Password</h2><label>Registered email</label><input id="fE" type="email">'+
+    '<label>OTP kahan bhejein?</label><select id="fC"><option value="email">Email par</option><option value="sms">Mobile number par (SMS)</option></select>'+
+    '<button class="b a w" id="fS">OTP bhejo</button>'+
+    '<label>OTP</label><input id="fO" inputmode="numeric" maxlength="6" autocomplete="one-time-code">'+
+    '<label>New password (8+ characters)</label><input id="fP" class="pw" type="password" autocomplete="new-password">'+
+    '<div class="err" id="fErr"></div><button class="b w" id="fR">Reset Password</button>'+
+    '<p class="mu" style="text-align:center;margin-top:14px"><a class="l" href="#" onclick="authMode(\'in\');return false">Back to login</a></p>';
+  $('#fS').onclick=async function(){
+    const er=$('#fErr');er.textContent='OTP bhej rahe hain…';this.disabled=true;
+    try{er.textContent=(await call('/forgot','POST',{email:$('#fE').value,channel:$('#fC').value})).message;}
+    catch(e){er.textContent=msg(e);}
+    this.disabled=false;
+  };
+  $('#fR').onclick=async function(){
+    const er=$('#fErr');
+    try{
+      await call('/reset','POST',{email:$('#fE').value,otp:$('#fO').value.trim(),password:$('#fP').value});
+      toast('Password badal gaya. Ab login karo.');authMode('in');
+    }catch(e){er.textContent=msg(e);}
+  };
+
+  const localChange=window.chPw;
+  window.chPw=async function(){
+    const o=$('#cpO').value,n=$('#cpN').value,er=$('#cpE');
+    if(n!==$('#cpC').value) return er.textContent='Passwords do not match.';
+    try{await call('/change-password','POST',{oldPassword:o,password:n});}
+    catch(e){return er.textContent=msg(e);}
+    await remember(me,n);
+    $('#cpO').value=$('#cpN').value=$('#cpC').value='';er.textContent='';toast('Password changed.');
+  };
+  const out=window.logout;
+  window.logout=function(){localStorage.removeItem('sk_token');out();};
+
+  if(me) pull();
+})();
+</script>
