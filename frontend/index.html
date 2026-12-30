@@ -873,7 +873,7 @@ video#pv{object-fit:contain}
 
   btn.onclick=async function(){
     const msg=document.getElementById('pE');
-    msg.textContent='Getting your location… (30 seconds tak)';
+    msg.textContent='Getting your location… (up to 30 seconds)';
     btn.disabled=true;
     try{
       const p=await locate();
@@ -887,9 +887,9 @@ video#pv{object-fit:contain}
       document.getElementById('pBox').scrollIntoView({behavior:'smooth'});
     }catch(e){
       msg.textContent=
-        e.code===1?'Location permission blocked hai. Niche diye steps se Allow karo.':
-        e.code===3?'Location time out. GPS on karo aur dobara try karo.':
-        'Location nahi mil rahi. GPS aur internet check karo.';
+        e.code===1?'Location permission is blocked. Allow it in your browser settings.':
+        e.code===3?'Location timed out. Turn on GPS and try again.':
+        'Could not get your location. Check GPS and internet.';
     }
     btn.disabled=false;
   };
@@ -924,9 +924,9 @@ video#pv{object-fit:contain}
     '<h3>Nearby help</h3><div id="acats"></div>'+
     '<label>Range</label><select id="arange"><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="3000">3 km</option><option value="5000">5 km</option></select>'+
     '<button class="b n w" id="aloc">📍 Use my current location</button>'+
-    '<input id="aq" placeholder="GPS na chale to area likho (e.g. Malviya Nagar, Jaipur)">'+
+    '<input id="aq" placeholder="If GPS fails, type your area (e.g. Malviya Nagar, Jaipur)">'+
     '<button class="b a" id="afind">Search area</button>'+
-    '<p id="amsg" style="margin-top:8px">Location button dabao, ya map par apni jagah tap karo.</p>'+
+    '<p id="amsg" style="margin-top:8px">Tap the location button, or tap your place on the map.</p>'+
     '<div id="amap"></div><div id="alist"></div>';
   view.insertBefore(card,oldCard);
 
@@ -984,7 +984,7 @@ video#pv{object-fit:contain}
     const q='[out:json][timeout:25];(nwr'+around+'["amenity"~"^(hospital|police|pharmacy|fuel)$"];nwr'+around+'["railway"="station"];);out center 500;';
     data=[];
     draw();
-    say('Places dhoondh rahe hain…');
+    say('Searching for places…');
     const servers=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
     for(const url of servers){
       try{
@@ -1003,7 +1003,7 @@ video#pv{object-fit:contain}
         return;
       }catch(e){}
     }
-    if(id===req) say('Places load nahi hue. Internet check karke dobara try karo.');
+    if(id===req) say('Could not load places. Check your internet and try again.');
   }
 
   function draw(){
@@ -1035,15 +1035,15 @@ video#pv{object-fit:contain}
       row.style.borderLeft='5px solid '+color;
       list.append(row);
     });
-    L.circleMarker([pos.lat,pos.lon],{radius:10,color:'#fff',weight:3,fillColor:'#000',fillOpacity:1}).bindPopup('Aap yahan ho').addTo(layer);
+    L.circleMarker([pos.lat,pos.lon],{radius:10,color:'#fff',weight:3,fillColor:'#000',fillOpacity:1}).bindPopup('You are here').addTo(layer);
     map.fitBounds(circle.getBounds());
-    say(shown.length+' jagah mili, '+(range/1000)+' km ke andar.');
+    say(shown.length+' places found within '+(range/1000)+' km.');
   }
 
   async function setPos(lat,lon){
     pos={lat,lon};
     lastPos=pos;
-    try{await loadMap();}catch(e){return say('Map load nahi hua. Internet check karo.');}
+    try{await loadMap();}catch(e){return say('The map did not load. Check your internet.');}
     fetchPlaces();
   }
 
@@ -1052,37 +1052,37 @@ video#pv{object-fit:contain}
   }
 
   $id('aloc').onclick=async function(){
-    if(!window.isSecureContext) return say('Site https link se kholo. File se kholne par location nahi milti.');
-    if(!navigator.geolocation) return say('Is browser me location support nahi hai.');
-    say('Location le rahe hain…');
+    if(!window.isSecureContext) return say('Open the site using its https link. Location does not work from a file.');
+    if(!navigator.geolocation) return say('This browser does not support location.');
+    say('Getting your location…');
     try{
       let p;
       try{p=await gps(false);}
       catch(e){if(e.code===1) throw e; p=await gps(true);}
       setPos(p.coords.latitude,p.coords.longitude);
     }catch(e){
-      const why=e.code===1?'Permission blocked':e.code===2?'GPS signal nahi mila':'Time out';
-      const app=/; wv\)|Instagram|FBAN|Snapchat/i.test(navigator.userAgent)?' Link Chrome me kholo.':'';
-      say(why+' (error '+e.code+').'+app+' Tab tak area likho ya map par tap karo.');
+      const why=e.code===1?'Permission blocked':e.code===2?'No GPS signal':'Time out';
+      const app=/; wv\)|Instagram|FBAN|Snapchat/i.test(navigator.userAgent)?' Open the link in Chrome.':'';
+      say(why+' (error '+e.code+').'+app+' Meanwhile, type your area or tap the map.');
     }
   };
 
   $id('afind').onclick=async function(){
     const q=$id('aq').value.trim();
-    if(!q) return say('Pehle area ka naam likho.');
-    say('Area dhoondh rahe hain…');
+    if(!q) return say('Type an area name first.');
+    say('Searching for the area…');
     try{
       const res=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));
       const j=await res.json();
-      if(!j[0]) return say('Area nahi mila. City ke saath likho.');
+      if(!j[0]) return say('Area not found. Add the city name.');
       setPos(+j[0].lat,+j[0].lon);
-    }catch(e){say('Search nahi hua. Internet check karo.');}
+    }catch(e){say('Search failed. Check your internet.');}
   };
 
   $id('arange').onchange=()=>{if(pos) fetchPlaces();};
 
   window.findPlaces=async function(){
-    try{await loadMap();}catch(e){return say('Map load nahi hua. Internet check karo.');}
+    try{await loadMap();}catch(e){return say('The map did not load. Check your internet.');}
     setTimeout(()=>{map.invalidateSize();draw();},100);
   };
   window.quick=function(c){go('places');setCat(c);};
@@ -1156,7 +1156,7 @@ video#pv{object-fit:contain}
     if(!r.ok) throw Object.assign(new Error(j.message||'Server error'),{status:r.status});
     return j;
   }
-  const msg=e=>e.status?e.message:'Server se connect nahi hua. Internet check karo, 1 minute baad try karo.';
+  const msg=e=>e.status?e.message:'Could not connect to the server. Check your internet and try again in 1 minute.';
   const users=()=>LS.get('sk_users',[]);
   async function remember(email,pw,name,phone){
     const all=users(),old=all.find(u=>u.email===email),s=salt();
@@ -1176,7 +1176,7 @@ video#pv{object-fit:contain}
     localStorage.setItem('sk_dirty_'+me,'1');
     const now=JSON.stringify(D.contacts);
     try{await call('/contacts','PUT',{contacts:D.contacts});last=now;localStorage.removeItem('sk_dirty_'+me);}
-    catch(e){toast(e.status===401?'Contacts sync ke liye logout karke dobara login karo.':'Contacts server par save nahi hue: '+msg(e));}
+    catch(e){toast(e.status===401?'Please log out and log in again to sync contacts.':'Contacts were not saved on the server: '+msg(e));}
   }
   async function pull(){
     if(!me||!token()) return;
@@ -1192,8 +1192,8 @@ video#pv{object-fit:contain}
 
   window.logIn=async function(){
     const email=$('#lE').value.trim().toLowerCase(),pw=$('#lP').value,er=$('#lErr');
-    if(!email||!pw) return er.textContent='Email aur password daalo.';
-    er.textContent='Login ho raha hai… (pehli baar 1 minute lag sakta hai)';
+    if(!email||!pw) return er.textContent='Enter your email and password.';
+    er.textContent='Logging in… (the first time may take up to 1 minute)';
     const local=users().find(u=>u.email===email);
     const localOk=local&&await hp(pw,local.salt)===local.hash;
     let res;
@@ -1201,7 +1201,7 @@ video#pv{object-fit:contain}
       try{res=await call('/login','POST',{email,password:pw});}
       catch(e){
         if(e.status!==401||!localOk) throw e;
-        if(pw.length<8) return er.textContent='Password 8 characters se chhota hai. Change Password nahi ho sakta to dobara Register karo.';
+        if(pw.length<8) return er.textContent='Your password is shorter than 8 characters. Please register again with a longer one.';
         await call('/signup','POST',{name:local.name,email,phone:local.phone,password:pw}).catch(x=>{throw x.status===409?e:x;});
         res=await call('/login','POST',{email,password:pw});
       }
@@ -1223,7 +1223,7 @@ video#pv{object-fit:contain}
     if(phone.length<10) return er.textContent='Enter a 10 digit mobile number.';
     if(a.length<8) return er.textContent='Password must be at least 8 characters.';
     if(a!==$('#sB').value) return er.textContent='Passwords do not match.';
-    er.textContent='Account ban raha hai…';
+    er.textContent='Creating your account…';
     try{
       await call('/signup','POST',{name:n,email,phone,password:a});
       const res=await call('/login','POST',{email,password:a});
@@ -1237,14 +1237,14 @@ video#pv{object-fit:contain}
 
   $('#fFg').innerHTML=
     '<h2>Forgot Password</h2><label>Registered email</label><input id="fE" type="email">'+
-    '<label>OTP kahan bhejein?</label><select id="fC"><option value="email">Email par</option><option value="sms">Mobile number par (SMS)</option></select>'+
-    '<button class="b a w" id="fS">OTP bhejo</button>'+
+    '<label>Where should we send the OTP?</label><select id="fC"><option value="email">Email</option><option value="sms">Mobile number (SMS)</option></select>'+
+    '<button class="b a w" id="fS">Send OTP</button>'+
     '<label>OTP</label><input id="fO" inputmode="numeric" maxlength="6" autocomplete="one-time-code">'+
     '<label>New password (8+ characters)</label><input id="fP" class="pw" type="password" autocomplete="new-password">'+
     '<div class="err" id="fErr"></div><button class="b w" id="fR">Reset Password</button>'+
     '<p class="mu" style="text-align:center;margin-top:14px"><a class="l" href="#" onclick="authMode(\'in\');return false">Back to login</a></p>';
   $('#fS').onclick=async function(){
-    const er=$('#fErr');er.textContent='OTP bhej rahe hain…';this.disabled=true;
+    const er=$('#fErr');er.textContent='Sending OTP…';this.disabled=true;
     try{er.textContent=(await call('/forgot','POST',{email:$('#fE').value,channel:$('#fC').value})).message;}
     catch(e){er.textContent=msg(e);}
     this.disabled=false;
@@ -1253,7 +1253,7 @@ video#pv{object-fit:contain}
     const er=$('#fErr');
     try{
       await call('/reset','POST',{email:$('#fE').value,otp:$('#fO').value.trim(),password:$('#fP').value});
-      toast('Password badal gaya. Ab login karo.');authMode('in');
+      toast('Password changed. Please log in.');authMode('in');
     }catch(e){er.textContent=msg(e);}
   };
 
