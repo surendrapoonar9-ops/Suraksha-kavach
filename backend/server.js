@@ -12,6 +12,8 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/contacts", require("./contactRoutes"));
+// Trusted contacts API: see contactRoutes.js
 
 // Home route
 app.get("/", (req, res) => {
