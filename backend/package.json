@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "description": "Suraksha Kavach Backend",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
+ "scripts": {
+  "start": "node --env-file-if-exists=.env server.js",
+  "dev": "node --env-file-if-exists=.env server.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
