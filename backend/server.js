@@ -1,4 +1,3 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -219,6 +218,68 @@ app.post("/api/change-password", auth, async (req, res) => {
     } catch (error) {
         console.log("Change Password Error:", error.message);
         res.status(500).json({ message: "Password change failed" });
+    }
+});
+
+// ===== Live location =====
+const Live = mongoose.model("Live", new mongoose.Schema({
+    key: { type: String, unique: true },
+    owner: String,
+    lat: Number,
+    lon: Number,
+    updatedAt: Date,
+    createdAt: { type: Date, default: Date.now, expires: 7200 } // link ends after 2 hours
+}));
+
+const okPos = (b) => Number.isFinite(b.lat) && Number.isFinite(b.lon) && Math.abs(b.lat) <= 90 && Math.abs(b.lon) <= 180;
+
+app.post("/api/live", require("./authMiddleware"), async (req, res) => {
+    try {
+        if (!okPos(req.body)) return res.status(400).json({ message: "Location required" });
+        await Live.deleteMany({ owner: req.userId });
+        const key = require("crypto").randomBytes(16).toString("hex");
+        await Live.create({ key, owner: req.userId, lat: req.body.lat, lon: req.body.lon, updatedAt: new Date() });
+        res.json({ key });
+    } catch (error) {
+        console.log("Live Error:", error.message);
+        res.status(500).json({ message: "Could not start live location" });
+    }
+});
+
+app.put("/api/live", require("./authMiddleware"), async (req, res) => {
+    try {
+        if (!okPos(req.body)) return res.status(400).json({ message: "Location required" });
+        await Live.updateOne({ owner: req.userId }, { lat: req.body.lat, lon: req.body.lon, updatedAt: new Date() });
+        res.json({ ok: true });
+    } catch (error) {
+        res.status(500).json({ message: "Update failed" });
+    }
+});
+
+app.delete("/api/live", require("./authMiddleware"), async (req, res) => {
+    try {
+        await Live.deleteMany({ owner: req.userId });
+        res.json({ ok: true });
+    } catch (error) {
+        res.status(500).json({ message: "Stop failed" });
+    }
+});
+
+// Public page opened by trusted contacts
+app.get("/live/:key", async (req, res) => {
+    try {
+        const d = await Live.findOne({ key: String(req.params.key) });
+        const head = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live location</title><body style="font-family:sans-serif;margin:16px">';
+        if (!d) return res.send(head + "<h2>Live location has ended</h2><p>The user stopped sharing or the link expired.</p>");
+        const q = d.lat + "," + d.lon;
+        const age = Math.round((Date.now() - d.updatedAt) / 1000);
+        res.set("Cache-Control", "no-store").send(head +
+            '<meta http-equiv="refresh" content="20"><h2>Suraksha Kavach live location</h2>' +
+            `<p>Last updated ${age} seconds ago. This page refreshes every 20 seconds.</p>` +
+            `<iframe src="https://maps.google.com/maps?q=${q}&z=16&output=embed" style="width:100%;height:65vh;border:0"></iframe>` +
+            `<p><a href="https://www.google.com/maps/dir/?api=1&destination=${q}">Get directions</a> | <a href="tel:112">Call 112</a></p>`);
+    } catch (error) {
+        res.status(500).send("Could not load location");
     }
 });
 

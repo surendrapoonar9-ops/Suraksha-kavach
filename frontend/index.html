@@ -531,13 +531,14 @@ function startSOS(r){
   const al=el('button',T('sosAll'),{className:'b r'}),y=el('button',T('sosYes'),{className:'b a'}),s=el('button',T('shareOnly'),{className:'b a'});
   al.onclick=sosAll;y.onclick=()=>fireSOS();s.onclick=shareMyLoc;
   b.append(al,y,el('a',T('call112'),{className:'b n w',href:'tel:112'}),s,...nearBtns(),sirBtn())}
-function cancelSOS(){clearInterval(sosT);clearTimeout(dialT);dialed=true;sirenOff();if(rec&&recAuto)stopRec();$('#sosOv').classList.remove('on')}
+function cancelSOS(){window.stopLive&&window.stopLive();clearInterval(sosT);clearTimeout(dialT);dialed=true;sirenOff();if(rec&&recAuto)stopRec();$('#sosOv').classList.remove('on')}
 async function fireSOS(all){
   clearInterval(sosT);$('#oT').textContent=T('sosOn');$('#oC').hidden=true;$('#oX').textContent=T('safeStop');$('#oA').textContent='';
   if((D.set.siren||all)&&!sir)sirenOn();if(D.set.autoRec)startRec('audio',1);
   let m=({walk:'SAFE WALK ALERT! I did not check in and may be unsafe.',unsafe:'EMERGENCY! I feel unsafe and need help.',voice:'EMERGENCY! I said my voice code and need help.',shake:'EMERGENCY! I shook my phone to call for help.'})[sosR]||'EMERGENCY! I need help.',p=lastPos,old=0;
   $('#oM').textContent='Getting your location…';try{p=await getPos()}catch(e){old=1}
   m+=p?(old?' Last known location: ':' My live location: ')+ml(p):' (Location unavailable)';m+=jt();
+  const live=window.startLive?await window.startLive(p):'';if(live)m+='\nLive tracking: '+live;
   D.sos.unshift({w:now(),loc:p,why:sosR});act('SOS activated ('+sosR+'). Delivery not confirmed.');note('SOS was activated on this device. The app cannot confirm that any message was delivered.');rSt();
   const b=$('#oA');b.textContent='';
   $('#oM').textContent=all?'Siren is on and SOS is active. Your phone dialer is opening for 112: press the green call button. Come back here and tap a send button. No alert has been sent yet, and this app cannot confirm delivery.':'SOS is active on this device. No alert has been sent yet, and this app cannot confirm delivery. Call 112, or tap a button to send your message.';
@@ -1268,6 +1269,29 @@ video#pv{object-fit:contain}
   };
   const out=window.logout;
   window.logout=function(){localStorage.removeItem('sk_token');out();};
+
+  let watch=null,sent=0,run=0;
+  window.startLive=async function(p){
+    const id=++run;
+    if(!p||!token()||!navigator.geolocation) return '';
+    try{
+      const r=await Promise.race([call('/live','POST',p),new Promise((_,no)=>setTimeout(no,8000))]);
+      if(id!==run){call('/live','DELETE').catch(()=>{});return '';}
+      if(watch!==null) navigator.geolocation.clearWatch(watch);
+      watch=navigator.geolocation.watchPosition(x=>{
+        if(Date.now()-sent<15000) return;
+        sent=Date.now();
+        call('/live','PUT',{lat:x.coords.latitude,lon:x.coords.longitude}).catch(()=>{});
+      },()=>{},{enableHighAccuracy:true});
+      return API.replace('/api','')+'/live/'+r.key;
+    }catch(e){toast('Live link could not be created. Normal location will be sent.');return '';}
+  };
+  window.stopLive=function(){
+    run++;
+    if(watch===null) return;
+    navigator.geolocation.clearWatch(watch);watch=null;
+    call('/live','DELETE').catch(()=>toast('Could not stop the live link. It expires in 2 hours.'));
+  };
 
   if(me) pull();
 })();
