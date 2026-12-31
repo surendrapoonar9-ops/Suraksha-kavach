@@ -1296,3 +1296,26 @@ video#pv{object-fit:contain}
   if(me) pull();
 })();
 </script>
+<script>
+/* ===== Use the app while SOS stays active ===== */
+(function(){
+  let active=false;
+  const back=el('button','← Back to app (SOS stays on)',{className:'b a',hidden:true});
+  $('#oX').before(back);
+  const bar=el('button','🚨 SOS is active · Tap to open',{hidden:true,style:'position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:25;border:0;border-radius:14px;padding:13px;background:#d9283f;color:#fff;font-weight:700'});
+  document.body.append(bar);
+  const open=()=>{bar.hidden=true;$('#sosOv').classList.add('on');};
+  back.onclick=()=>{$('#sosOv').classList.remove('on');bar.hidden=false;};
+  bar.onclick=open;
+
+  const fire=window.fireSOS,start=window.startSOS,cancel=window.cancelSOS,out=window.logout;
+  window.fireSOS=function(all){active=true;back.hidden=false;return fire(all);};
+  window.startSOS=function(r){
+    if(active) return open();
+    back.hidden=true;
+    return start(r);
+  };
+  window.cancelSOS=function(){active=false;back.hidden=true;bar.hidden=true;cancel();};
+  window.logout=function(){window.stopLive&&window.stopLive();out();};
+})();
+</script>
