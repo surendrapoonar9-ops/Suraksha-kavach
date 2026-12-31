@@ -283,6 +283,52 @@ app.get("/live/:key", async (req, res) => {
     }
 });
 
+// ===== Automatic SOS email =====
+const lastAlert = new Map();
+
+app.post("/api/alert", require("./authMiddleware"), async (req, res) => {
+    try {
+        if (!process.env.BREVO_API_KEY || !process.env.SENDER_EMAIL) {
+            return res.status(503).json({ message: "Email is not set up" });
+        }
+        if (Date.now() - (lastAlert.get(req.userId) || 0) < 60000) {
+            return res.status(429).json({ message: "An alert email was tried less than 1 minute ago" });
+        }
+
+        const user = await User.findById(req.userId);
+        const doc = await require("./TrustedContact").findOne({ owner: req.userId });
+        const to = (doc ? doc.contacts : [])
+            .filter((c) => c.alert !== false && /^\S+@\S+\.\S+$/.test(c.email));
+        if (!user || !to.length) return res.status(400).json({ message: "No contact has an email address" });
+
+        lastAlert.set(req.userId, Date.now());
+        const text = `${user.name} (${user.phone}) sent an SOS from Suraksha Kavach.\n\n` +
+            String(req.body.message || "").slice(0, 1000) +
+            "\n\nPlease call them now. In an emergency call 112.";
+
+        const results = await Promise.all(to.map((c) => fetch("https://api.brevo.com/v3/smtp/email", {
+            method: "POST",
+            headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({
+                sender: { name: "Suraksha Kavach", email: process.env.SENDER_EMAIL },
+                to: [{ email: c.email }],
+                subject: "SOS ALERT from " + user.name,
+                textContent: text
+            })
+        }).then((r) => r.ok).catch(() => false)));
+
+        const sent = results.filter(Boolean).length;
+        if (!sent) {
+            lastAlert.delete(req.userId);
+            return res.status(502).json({ message: "Email could not be sent" });
+        }
+        res.json({ sent, total: to.length });
+    } catch (error) {
+        console.log("Alert Error:", error.message);
+        res.status(500).json({ message: "Email could not be sent" });
+    }
+});
+
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {

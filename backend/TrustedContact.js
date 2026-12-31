@@ -4,6 +4,7 @@ const contactSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true },
     rel: { type: String, default: "", trim: true },
     phone: { type: String, required: true, match: /^\d{10}$/ },
+    email: { type: String, default: "", trim: true },
     alert: { type: Boolean, default: true }
 }, { _id: false });
 

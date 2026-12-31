@@ -201,6 +201,7 @@ nav button{border:0;background:none;font-size:11px;color:var(--mu);padding:4px 5
 
 <section class="v" id="v-contacts"><h2 class="t" data-i="ctH">Trusted contacts</h2><div class="g"><h3 id="cH">Add a trusted contact</h3><p>Saved contacts appear on your dashboard and receive your messages when you send them.</p>
 <input id="cN" placeholder="Name"><input id="cR" placeholder="Relation (Mother, Friend…)"><input id="cP" type="tel" placeholder="Mobile number (10 digits)">
+<input id="cE" type="email" placeholder="Email (for automatic SOS alert)">
 <button class="b" id="cB" onclick="addContact()">Save contact</button><button class="b a" id="cX" onclick="cancelEdit()" hidden>Cancel edit</button><div id="cl"></div></div></section>
 
 <section class="v" id="v-walk"><h2 class="t" data-i="walkH">Safe walk timer</h2><div class="g"><h3>Set a check-in time</h3><p>If you do not tap "I am safe" in time, an alert with your location is prepared for your contacts. Your location is followed only while this timer is on.</p>
@@ -411,17 +412,17 @@ function delAcc(){if(!confirm('Delete your account and all its data permanently?
 /* trusted contacts: add, edit, delete */
 let editI=-1;
 const cBtns=c=>{const d=el('div'),sp=()=>document.createTextNode(' ');d.append(el('a',T('call'),{href:'tel:'+c.phone}),sp(),el('a','SMS',{href:'sms:+'+pf(c.phone)}),sp(),el('a','WhatsApp',{href:'https://wa.me/'+pf(c.phone),target:'_blank'}));return d};
-function cancelEdit(){editI=-1;$('#cN').value=$('#cR').value=$('#cP').value='';$('#cH').textContent='Add a trusted contact';$('#cB').textContent='Save contact';$('#cX').hidden=true}
+function cancelEdit(){editI=-1;$('#cN').value=$('#cR').value=$('#cP').value=$('#cE').value='';$('#cH').textContent='Add a trusted contact';$('#cB').textContent='Save contact';$('#cX').hidden=true}
 function rContacts(){
   lst($('#cl'),D.contacts,(c,i)=>{const b=el('div'),e=el('button',T('ed')),d=el('button',T('del'));
     b.append(cBtns(c),e,document.createTextNode(' '),d);
-    e.onclick=()=>{editI=i;$('#cN').value=c.name;$('#cR').value=c.rel||'';$('#cP').value=c.phone;$('#cH').textContent='Edit contact';$('#cB').textContent='Update contact';$('#cX').hidden=false;scrollTo({top:0,behavior:'smooth'})};
+    e.onclick=()=>{editI=i;$('#cN').value=c.name;$('#cR').value=c.rel||'';$('#cP').value=c.phone;$('#cE').value=c.email||'';$('#cH').textContent='Edit contact';$('#cB').textContent='Update contact';$('#cX').hidden=false;scrollTo({top:0,behavior:'smooth'})};
     d.onclick=()=>{if(!confirm('Delete '+c.name+'?'))return;D.contacts.splice(i,1);cancelEdit();act('Deleted contact '+c.name);save();rContacts();rSt()};
     return item(c.name+(c.rel?' ('+c.rel+')':''),c.phone,b)},'No trusted contacts yet. Add someone you trust.');
   ['#hc','#hc2'].forEach(s=>lst($(s),D.contacts,c=>item(c.name+(c.rel?' ('+c.rel+')':''),c.phone,cBtns(c)),'No contacts saved yet.'));
   $('#wWho').textContent=D.contacts.length?'Alert goes to: '+D.contacts.map(c=>c.name).join(', ')+'.':'No contacts saved yet. Add contacts first.'}
 function addContact(){const n=$('#cN').value.trim(),p=$('#cP').value.trim(),r=$('#cR').value.trim();if(!n||pf(p).length<10)return toast('Enter a name and a valid mobile number.');
-  const c={name:n,phone:p,rel:r};if(editI>=0){D.contacts[editI]=c;act('Edited contact '+n)}else{D.contacts.push(c);act('Added contact '+n)}
+  const c={name:n,phone:p,rel:r,email:$('#cE').value.trim()};if(editI>=0){D.contacts[editI]=c;act('Edited contact '+n)}else{D.contacts.push(c);act('Added contact '+n)}
   save();cancelEdit();rContacts();rSt();toast('Contact saved.')}
 
 /* location and journey (shared only after the user confirms) */
@@ -548,6 +549,7 @@ async function fireSOS(all){
   if(D.contacts.length>1){const a=el('button','WhatsApp ALL contacts ('+D.contacts.length+')',{className:'b n'});a.onclick=()=>sendAll(m);b.append(a)}
   D.contacts.forEach(c=>b.append(el('a','WhatsApp: '+c.name,{className:'b n w',href:'https://wa.me/'+pf(c.phone)+'?text='+encodeURIComponent(m),target:'_blank'}),el('a','SMS: '+c.name,{className:'b a w',href:'sms:'+c.phone+'?body='+encodeURIComponent(m)})));
   if(!D.contacts.length)b.append(el('p','No trusted contacts saved. Add one in Contacts.',{className:'mu'}));
+  if(window.emailAlert)window.emailAlert(m);
   if(all===true&&$('#sosOv').classList.contains('on'))dial112()}
 
 /* shake to SOS (foreground only: browsers do not allow motion access in the background) */
@@ -1186,7 +1188,7 @@ video#pv{object-fit:contain}
       const list=(await call('/contacts','GET')).contacts;
       const dirty=localStorage.getItem('sk_dirty_'+me);
       if(dirty||(!list.length&&D.contacts.length&&!localStorage.getItem('sk_synced_'+me))){await push();}
-      else{D.contacts=list.map(c=>({name:c.name,rel:c.rel,phone:c.phone,alert:c.alert}));last=JSON.stringify(D.contacts);save();rContacts();rSt();}
+      else{D.contacts=list.map(c=>({name:c.name,rel:c.rel,phone:c.phone,email:c.email,alert:c.alert}));last=JSON.stringify(D.contacts);save();rContacts();rSt();}
       localStorage.setItem('sk_synced_'+me,'1');
     }catch(e){last=JSON.stringify(D.contacts);}
   }
@@ -1291,6 +1293,17 @@ video#pv{object-fit:contain}
     if(watch===null) return;
     navigator.geolocation.clearWatch(watch);watch=null;
     call('/live','DELETE').catch(()=>toast('Could not stop the live link. It expires in 2 hours.'));
+  };
+
+  window.emailAlert=async function(m){
+    if(!token()||!D.contacts.some(c=>c.email)) return;
+    const line=el('p','Sending alert email…');
+    $('#oM').after(line);
+    try{
+      const r=await call('/alert','POST',{message:m});
+      line.textContent='Alert email sent to '+r.sent+' of '+r.total+' contact(s). Please also call 112.';
+    }catch(e){line.textContent='Email not sent: '+msg(e);}
+    $('#oX').addEventListener('click',()=>line.remove(),{once:true});
   };
 
   if(me) pull();

@@ -26,6 +26,7 @@ router.put("/", auth, async (req, res) => {
             name: String((c && c.name) || "").trim(),
             rel: String((c && c.rel) || "").trim(),
             phone: String((c && c.phone) || "").replace(/\D/g, "").slice(-10),
+            email: String((c && c.email) || "").trim().toLowerCase(),
             alert: !c || c.alert !== false
         }));
 
