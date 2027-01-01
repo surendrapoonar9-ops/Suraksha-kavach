@@ -259,7 +259,7 @@ nav button{border:0;background:none;font-size:11px;color:var(--mu);padding:4px 5
 <h3 style="margin-top:22px">Your data</h3><p>The backup holds contacts, reports, SOS history, safe places and settings. Download recordings one by one from the Record tab.</p>
 <button class="b" onclick="expData()">Export backup</button><button class="b a" onclick="$('#imp').click()">Import backup</button><input type="file" id="imp" accept="application/json" hidden onchange="impData(this.files[0]);this.value=''">
 <button class="b r" onclick="delData()">Delete my data</button><button class="b a" onclick="delAcc()">Delete account</button><button class="b a" onclick="logout()" data-i="lo">Logout</button></div>
-<div class="tp g" id="t-nt"><h3>Notification settings</h3><label class="k"><input type="checkbox" id="s_siren" onchange="setS('siren',this.checked)"> Play siren when SOS starts</label><label class="k"><input type="checkbox" id="s_autoRec" onchange="setS('autoRec',this.checked)"> Record audio automatically when SOS starts</label><label class="k"><input type="checkbox" id="s_shake" onchange="setShake(this.checked)"> Shake the phone hard 3 times to start SOS (you get a 5 second cancel countdown; the page must stay open)</label>
+<div class="tp g" id="t-nt"><h3>Notification settings</h3><label class="k" hidden><input type="checkbox" id="s_siren" onchange="setS('siren',this.checked)"> Play siren when SOS starts</label><label class="k"><input type="checkbox" id="s_autoRec" onchange="setS('autoRec',this.checked)"> Record audio automatically when SOS starts</label><label class="k"><input type="checkbox" id="s_shake" onchange="setShake(this.checked)"> Shake the phone hard 3 times to start SOS (you get a 5 second cancel countdown; the page must stay open)</label>
 <h3 style="margin-top:22px">📞 Fake call settings</h3>
 <label>Caller name</label><input id="fcName" placeholder="Mummy">
 <label>Ringtone</label><select id="fcTone"><option value="classic">Classic</option><option value="soft">Soft</option><option value="fast">Fast</option></select>
@@ -520,6 +520,13 @@ function sirenOn(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext
 function sirenOff(){clearInterval(sir);sir=null;if(osc){try{osc.stop()}catch(e){}osc=null}$('#sirL').textContent=T('cSirS')}
 const sirTxt=()=>sir?'🔊 Stop loud siren':'🔊 Loud siren';
 function sirBtn(){const b=el('button',sirTxt(),{className:'b a'});b.onclick=()=>{sir?sirenOff():sirenOn();b.textContent=sirTxt()};return b}
+function callBox(){
+  const d=el('div'),link=(c,cls)=>el('a','📞 Call '+c.name,{className:cls,href:'tel:'+c.phone});
+  if(!D.contacts.length) return d;
+  if(D.contacts.length===1){d.append(link(D.contacts[0],'b n w'));return d}
+  const t=el('button','📞 Call a contact  ⋮',{className:'b n'}),list=el('div','',{hidden:true});
+  D.contacts.forEach(c=>list.append(link(c,'b a w')));
+  t.onclick=()=>{list.hidden=!list.hidden};d.append(t,list);return d}
 const nearBtns=()=>[el('a',T('hosBtn'),{className:'b a w',href:nearL('hospital',lastPos),target:'_blank'}),el('a',T('pharBtn'),{className:'b a w',href:nearL('pharmacy',lastPos),target:'_blank'})];
 function dial112(){clearTimeout(dialT);if(dialed)return;dialed=true;location.href='tel:112'}
 function sosAll(){dialed=false;clearTimeout(dialT);dialT=setTimeout(()=>{if($('#sosOv').classList.contains('on'))dial112()},4000);act('SOS: everything at once');fireSOS(true)}
@@ -528,24 +535,24 @@ function startSOS(r){
   if(sosR==='walk'||sosR==='voice'||sosR==='shake'){let n=5,v=sosR!=='walk';$('#oT').textContent=sosR==='shake'?'Shake detected. SOS starting in':v?'Voice code heard. SOS starting in':'No check-in. SOS starting in';$('#oC').textContent=n;$('#oM').textContent=v?'Tap Cancel if this was a mistake.':'Tap Cancel if you are safe.';
     sosT=setInterval(()=>{$('#oC').textContent=--n;if(n<=0){clearInterval(sosT);fireSOS()}},1000);return}
   $('#oT').textContent=T('sosAsk');$('#oC').textContent='112';
-  $('#oM').textContent='India emergency number: 112. If you are in danger, call it now. "Do everything at once" starts the loud siren, activates SOS and opens the 112 dialer. Nothing is sent until you tap a send button.';
+  $('#oM').textContent='India emergency number: 112. If you are in danger, call it now. "Do everything at once" activates SOS and opens the 112 dialer. Nothing is sent until you tap a send button.';
   const al=el('button',T('sosAll'),{className:'b r'}),y=el('button',T('sosYes'),{className:'b a'}),s=el('button',T('shareOnly'),{className:'b a'});
   al.onclick=sosAll;y.onclick=()=>fireSOS();s.onclick=shareMyLoc;
-  b.append(al,y,el('a',T('call112'),{className:'b n w',href:'tel:112'}),s,...nearBtns(),sirBtn())}
+  b.append(al,y,el('a',T('call112'),{className:'b n w',href:'tel:112'}),s,...nearBtns(),callBox())}
 function cancelSOS(){window.stopLive&&window.stopLive();clearInterval(sosT);clearTimeout(dialT);dialed=true;sirenOff();if(rec&&recAuto)stopRec();$('#sosOv').classList.remove('on')}
 async function fireSOS(all){
   clearInterval(sosT);$('#oT').textContent=T('sosOn');$('#oC').hidden=true;$('#oX').textContent=T('safeStop');$('#oA').textContent='';
-  if((D.set.siren||all)&&!sir)sirenOn();if(D.set.autoRec)startRec('audio',1);
+  if(D.set.autoRec)startRec('audio',1);
   let m=({walk:'SAFE WALK ALERT! I did not check in and may be unsafe.',unsafe:'EMERGENCY! I feel unsafe and need help.',voice:'EMERGENCY! I said my voice code and need help.',shake:'EMERGENCY! I shook my phone to call for help.'})[sosR]||'EMERGENCY! I need help.',p=lastPos,old=0;
   $('#oM').textContent='Getting your location…';try{p=await getPos()}catch(e){old=1}
   m+=p?(old?' Last known location: ':' My live location: ')+ml(p):' (Location unavailable)';m+=jt();
   const live=window.startLive?await window.startLive(p):'';if(live)m+='\nLive tracking: '+live;
   D.sos.unshift({w:now(),loc:p,why:sosR});act('SOS activated ('+sosR+'). Delivery not confirmed.');note('SOS was activated on this device. The app cannot confirm that any message was delivered.');rSt();
   const b=$('#oA');b.textContent='';
-  $('#oM').textContent=all?'Siren is on and SOS is active. Your phone dialer is opening for 112: press the green call button. Come back here and tap a send button. No alert has been sent yet, and this app cannot confirm delivery.':'SOS is active on this device. No alert has been sent yet, and this app cannot confirm delivery. Call 112, or tap a button to send your message.';
+  $('#oM').textContent=all?'SOS is active. Your phone dialer is opening for 112: press the green call button. Come back here and tap a send button. No alert has been sent yet, and this app cannot confirm delivery.':'SOS is active on this device. No alert has been sent yet, and this app cannot confirm delivery. Call 112, or tap a button to send your message.';
   b.append(el('a',T('callEm'),{className:'b r w',href:'tel:112'}));
   if(!p){const x=el('button',T('lcB'),{className:'b r'});x.onclick=()=>typeLoc('EMERGENCY! I need help.');b.append(x)}
-  const sh=el('button','📍 Share location (choose app)',{className:'b a'});sh.onclick=()=>shareLink(m,'');b.append(sh,...nearBtns(),sirBtn());
+  const sh=el('button','📍 Share location (choose app)',{className:'b a'});sh.onclick=()=>shareLink(m,'');b.append(sh,...nearBtns(),callBox());
   if(D.contacts.length>1){const a=el('button','WhatsApp ALL contacts ('+D.contacts.length+')',{className:'b n'});a.onclick=()=>sendAll(m);b.append(a)}
   D.contacts.forEach(c=>b.append(el('a','WhatsApp: '+c.name,{className:'b n w',href:'https://wa.me/'+pf(c.phone)+'?text='+encodeURIComponent(m),target:'_blank'}),el('a','SMS: '+c.name,{className:'b a w',href:'sms:'+c.phone+'?body='+encodeURIComponent(m)})));
   if(!D.contacts.length)b.append(el('p','No trusted contacts saved. Add one in Contacts.',{className:'mu'}));
@@ -604,8 +611,9 @@ function stopRec(){rec&&rec.state!=='inactive'&&rec.stop()}
 async function startRec(k,auto){
   if(rec)return toast('Already recording.');
   if(!navigator.mediaDevices||!window.MediaRecorder)return toast('Recording is not supported here.');
-  let s;try{s=await navigator.mediaDevices.getUserMedia(k==='video'?{audio:true,video:{facingMode:$('#cam').value}}:{audio:true})}catch(e){return toast('Allow mic and camera access. Needs https or localhost.')}
-  const mt=['video/webm','audio/webm','video/mp4','audio/mp4'].find(t=>t.startsWith(k)&&MediaRecorder.isTypeSupported(t))||'',ch=[],r=mt?new MediaRecorder(s,{mimeType:mt}):new MediaRecorder(s);
+  const mic={echoCancellation:false,noiseSuppression:false,autoGainControl:true,channelCount:1};
+  let s;try{s=await navigator.mediaDevices.getUserMedia(k==='video'?{audio:mic,video:{facingMode:$('#cam').value}}:{audio:mic})}catch(e){return toast('Allow mic and camera access. Needs https or localhost.')}
+  const mt=['video/webm','audio/webm','video/mp4','audio/mp4'].find(t=>t.startsWith(k)&&MediaRecorder.isTypeSupported(t))||'',ch=[],r=new MediaRecorder(s,mt?{mimeType:mt,audioBitsPerSecond:128000}:{audioBitsPerSecond:128000});
   rec=r;recAuto=auto||0;rS=0;r.ondataavailable=e=>e.data.size&&ch.push(e.data);
   r.onstop=async()=>{clearInterval(rClk);s.getTracks().forEach(t=>t.stop());const ty=r.mimeType||mt||k+'/webm',au=recAuto;rec=null;recAuto=0;$('#pv').srcObject=null;$('#pv').hidden=true;$('#rb').textContent='● Start recording';
     try{await rq('readwrite',o=>o.add({u:me,k,ty,blob:new Blob(ch,{type:ty}),s:rS,w:now(),auto:au}));act('Saved '+k+' recording');toast('Recording saved.')}catch(e){toast('Could not save the recording.')}rRecs()};
